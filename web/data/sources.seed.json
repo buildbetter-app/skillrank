@@ -311332,5 +311332,16 @@
     "description": "Compose, arrange, sound-design, mix, master, and evaluate music through a text-driven agent DAW using measured references, structured session sheets, and repeatable listening evidence.",
     "stars": 20,
     "tier": "community"
+  },{
+    "slug": "s1dashu/ip-as-logo",
+    "name": "IP as Logo",
+    "source_repo": "s1dashu/ip-as-logo-skill",
+    "source_url": "https://github.com/s1dashu/ip-as-logo-skill",
+    "subpath": "",
+    "category": "design",
+    "tags": ["branding", "image-generation", "visual-design"],
+    "description": "Create concise, recognizable personified character logo directions from product context, then prepare a controlled generation brief and deliver labeled variants.",
+    "stars": 6740,
+    "tier": "community"
   }
 ]
