@@ -143265,6 +143265,51 @@
     "installable": true
   },
   {
+    "slug": "janestreet/socratic-tutor",
+    "display_name": "Socratic Tutor",
+    "category": "learning",
+    "tags": [
+      "tutor",
+      "socratic",
+      "learning"
+    ],
+    "source_type": "github",
+    "source_url": "https://github.com/janestreet/agent_skills/tree/master/socratic-tutor",
+    "source_repo": "janestreet/agent_skills",
+    "source_subpath": "socratic-tutor",
+    "description": "Teach a topic through a structured Socratic tutoring session with diagnostic placement, a skill map, spaced review, and final assessment. Use when the learner explicitly asks to be taught, quizzed, or drilled to mastery.",
+    "tier": "community",
+    "agents": [],
+    "license_spdx": "MIT",
+    "license_url": "https://github.com/janestreet/agent_skills/blob/45a7e47ad18b692e0df94df5619bc38b482f3d51/LICENSE.md",
+    "pinned_commit": "45a7e47ad18b692e0df94df5619bc38b482f3d51",
+    "skill_path": "socratic-tutor/SKILL.md",
+    "content_hash": "sha256:49a7f3699b58776235efb2d1349dc9f3567f1875837d34ec8e26cc2522f93ccd",
+    "raw_content_url": "https://raw.githubusercontent.com/janestreet/agent_skills/45a7e47ad18b692e0df94df5619bc38b482f3d51/socratic-tutor/SKILL.md",
+    "scan_tier": "safe",
+    "scan": {
+      "tier": "safe",
+      "score": 0,
+      "scanner_version": "1.1.1",
+      "content_hash": "sha256:49a7f3699b58776235efb2d1349dc9f3567f1875837d34ec8e26cc2522f93ccd",
+      "findings": []
+    },
+    "package": {
+      "kind": "self_contained",
+      "manifest_version": 1,
+      "assets": []
+    },
+    "signals": {
+      "stars": 13151,
+      "forks": 905,
+      "installs": null,
+      "pushed_at": "2026-11-30T15:10:47Z"
+    },
+    "score": 54,
+    "provisional": true,
+    "installable": true
+  },
+  {
     "slug": "wanshuiyin/ablation-planner",
     "display_name": "ablation-planner",
     "category": "ai",

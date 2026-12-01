@@ -311343,5 +311343,17 @@
     "description": "Create concise, recognizable personified character logo directions from product context, then prepare a controlled generation brief and deliver labeled variants.",
     "stars": 6740,
     "tier": "community"
+  },
+  {
+    "slug": "janestreet/socratic-tutor",
+    "name": "Socratic Tutor",
+    "source_repo": "janestreet/agent_skills",
+    "source_url": "https://github.com/janestreet/agent_skills/tree/master/socratic-tutor",
+    "subpath": "socratic-tutor",
+    "category": "learning",
+    "tags": ["tutor", "socratic", "learning"],
+    "description": "Teach a topic through a structured Socratic tutoring session with diagnostic placement, a skill map, spaced review, and final assessment. Use when the learner explicitly asks to be taught, quizzed, or drilled to mastery.",
+    "stars": 13151,
+    "tier": "community"
   }
 ]
