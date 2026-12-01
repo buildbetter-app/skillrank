@@ -81747,6 +81747,37 @@
     "added_at": "2026-07-07"
   },
   {
+    "slug": "janestreet/socratic-tutor",
+    "display_name": "Socratic Tutor",
+    "category": "learning",
+    "tags": [
+      "tutor",
+      "socratic",
+      "learning"
+    ],
+    "source_type": "github",
+    "source_url": "https://github.com/janestreet/agent_skills/tree/master/socratic-tutor",
+    "source_repo": "janestreet/agent_skills",
+    "source_subpath": "socratic-tutor",
+    "description": "Teach a topic through a structured Socratic tutoring session with diagnostic placement, a skill map, spaced review, and final assessment. Use when the learner explicitly asks to be taught, quizzed, or drilled to mastery.",
+    "signals": {
+      "stars": 13151,
+      "installs": null
+    },
+    "eval": {
+      "success_delta_pct": null,
+      "token_delta_pct": null,
+      "n_trials": null,
+      "suite": "",
+      "model": "",
+      "eval_tier": "",
+      "tier": "community"
+    },
+    "score": 55,
+    "provisional": true,
+    "added_at": "2026-07-07"
+  },
+  {
     "slug": "wanshuiyin/ablation-planner",
     "display_name": "ablation-planner",
     "category": "ai",
