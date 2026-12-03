@@ -311355,5 +311355,39 @@
     "description": "Teach a topic through a structured Socratic tutoring session with diagnostic placement, a skill map, spaced review, and final assessment. Use when the learner explicitly asks to be taught, quizzed, or drilled to mastery.",
     "stars": 13151,
     "tier": "community"
+  },
+  {"slug": "lightvu25/pixelsmith","name": "Pixelsmith","source_repo": "lightvu25/pixelsmith","source_url": "https://github.com/lightvu25/pixelsmith/tree/main/skills/pixelsmith","subpath": "skills/pixelsmith","category": "design","tags": ["pixel-art","sprites","animation"],"description": "Create palette-limited pixel-art sprites and consistent animation frames from a brief, then lint, visually inspect, and export them for Aseprite or Unity.","stars": 4,"tier": "community"},
+  {"slug": "marketingskills/plain-language-editor","name": "Plain Language Editor","source_repo": "marketingskills/plain-language-editor","source_url": "https://github.com/marketingskills/plain-language-editor","subpath": "","category": "writing","tags": ["editing","plain-language","readability"],"description": "Edit dense or AI-sounding copy into clear, concise prose while checking its structure, claims, jargon, and voice.","stars": 10,"tier": "community"},
+  {
+    "slug": "lightvu25/pixelsmith",
+    "name": "Pixelsmith",
+    "source_repo": "lightvu25/pixelsmith",
+    "source_url": "https://github.com/lightvu25/pixelsmith/tree/main/skills/pixelsmith",
+    "subpath": "skills/pixelsmith",
+    "category": "design",
+    "tags": [
+      "pixel-art",
+      "sprites",
+      "animation"
+    ],
+    "description": "Create palette-limited pixel-art sprites and consistent animation frames from a brief, then lint, visually inspect, and export them for Aseprite or Unity.",
+    "stars": 4,
+    "tier": "community"
+  },
+  {
+    "slug": "marketingskills/plain-language-editor",
+    "name": "Plain Language Editor",
+    "source_repo": "marketingskills/plain-language-editor",
+    "source_url": "https://github.com/marketingskills/plain-language-editor",
+    "subpath": "",
+    "category": "writing",
+    "tags": [
+      "editing",
+      "plain-language",
+      "readability"
+    ],
+    "description": "Edit dense or AI-sounding copy into clear, concise prose while checking its structure, claims, jargon, and voice.",
+    "stars": 10,
+    "tier": "community"
   }
 ]

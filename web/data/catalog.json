@@ -605503,6 +605503,37 @@
     "added_at": "2026-07-07"
   },
   {
+    "slug": "marketingskills/plain-language-editor",
+    "display_name": "Plain Language Editor",
+    "category": "writing",
+    "tags": [
+      "editing",
+      "plain-language",
+      "readability"
+    ],
+    "source_type": "github",
+    "source_url": "https://github.com/marketingskills/plain-language-editor",
+    "source_repo": "marketingskills/plain-language-editor",
+    "source_subpath": "",
+    "description": "Edit dense or AI-sounding copy into clear, concise prose while checking its structure, claims, jargon, and voice.",
+    "signals": {
+      "stars": 10,
+      "installs": null
+    },
+    "eval": {
+      "success_delta_pct": null,
+      "token_delta_pct": null,
+      "n_trials": null,
+      "suite": "",
+      "model": "",
+      "eval_tier": "",
+      "tier": "community"
+    },
+    "score": 14,
+    "provisional": true,
+    "added_at": "2026-07-07"
+  },
+  {
     "slug": "TencentCloud/octop-browser",
     "display_name": "Octop Browser",
     "category": "testing",
@@ -605716,6 +605747,37 @@
       "tier": "community"
     },
     "score": 10,
+    "provisional": true,
+    "added_at": "2026-07-07"
+  },
+  {
+    "slug": "lightvu25/pixelsmith",
+    "display_name": "Pixelsmith",
+    "category": "design",
+    "tags": [
+      "pixel-art",
+      "sprites",
+      "animation"
+    ],
+    "source_type": "github",
+    "source_url": "https://github.com/lightvu25/pixelsmith/tree/main/skills/pixelsmith",
+    "source_repo": "lightvu25/pixelsmith",
+    "source_subpath": "skills/pixelsmith",
+    "description": "Create palette-limited pixel-art sprites and consistent animation frames from a brief, then lint, visually inspect, and export them for Aseprite or Unity.",
+    "signals": {
+      "stars": 4,
+      "installs": null
+    },
+    "eval": {
+      "success_delta_pct": null,
+      "token_delta_pct": null,
+      "n_trials": null,
+      "suite": "",
+      "model": "",
+      "eval_tier": "",
+      "tier": "community"
+    },
+    "score": 9,
     "provisional": true,
     "added_at": "2026-07-07"
   },
