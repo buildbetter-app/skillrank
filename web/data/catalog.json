@@ -605410,6 +605410,37 @@
     "added_at": "2026-07-07"
   },
   {
+    "slug": "missing-elements/h5p-verify",
+    "display_name": "H5P Verify",
+    "category": "media",
+    "tags": [
+      "h5p",
+      "validation",
+      "browser"
+    ],
+    "source_type": "github",
+    "source_url": "https://github.com/missing-elements/h5p-toolkit/tree/main/skills/h5p-verify",
+    "source_repo": "missing-elements/h5p-toolkit",
+    "source_subpath": "skills/h5p-verify",
+    "description": "Verify that an H5P package starts and renders in a real headless H5P runtime before handoff.",
+    "signals": {
+      "stars": 11,
+      "installs": null
+    },
+    "eval": {
+      "success_delta_pct": null,
+      "token_delta_pct": null,
+      "n_trials": null,
+      "suite": "",
+      "model": "",
+      "eval_tier": "",
+      "tier": "community"
+    },
+    "score": 14,
+    "provisional": true,
+    "added_at": "2026-07-07"
+  },
+  {
     "slug": "sven-ericmolzahn/iphone-duo-adaptation",
     "display_name": "iPhone Duo Adaptation",
     "category": "frontend",
@@ -605795,6 +605826,37 @@
     "source_repo": "raimondasl/isitdone",
     "source_subpath": "skills/isitdone",
     "description": "Prove a coding task is complete by running the repository's detected test, typecheck, and lint commands on the exact working tree, recording a git-bound receipt, and reporting failures without weakening checks.",
+    "signals": {
+      "stars": 1,
+      "installs": null
+    },
+    "eval": {
+      "success_delta_pct": null,
+      "token_delta_pct": null,
+      "n_trials": null,
+      "suite": "",
+      "model": "",
+      "eval_tier": "",
+      "tier": "community"
+    },
+    "score": 4,
+    "provisional": true,
+    "added_at": "2026-07-07"
+  },
+  {
+    "slug": "aatansen/remediating-git-malware",
+    "display_name": "Remediating Git Malware",
+    "category": "security",
+    "tags": [
+      "security",
+      "git",
+      "malware"
+    ],
+    "source_type": "github",
+    "source_url": "https://github.com/aatansen/remediating-git-malware/tree/main",
+    "source_repo": "aatansen/remediating-git-malware",
+    "source_subpath": "",
+    "description": "Inspect and remediate Git supply-chain malware indicators without executing untrusted repository code.",
     "signals": {
       "stars": 1,
       "installs": null
@@ -606786,6 +606848,37 @@
     "source_repo": "evgeniyzakharow-design/thermoforming-dfm",
     "source_subpath": "skills/thermoforming-dfm",
     "description": "Review STL, 3MF, or STEP parts and moulds for vacuum-forming manufacturability using measured draft, draw, wall-thickness, undercut, venting, radius, and sheet-layout checks with explicit assumptions.",
+    "signals": {
+      "stars": 0,
+      "installs": null
+    },
+    "eval": {
+      "success_delta_pct": null,
+      "token_delta_pct": null,
+      "n_trials": null,
+      "suite": "",
+      "model": "",
+      "eval_tier": "",
+      "tier": "community"
+    },
+    "score": 0,
+    "provisional": true,
+    "added_at": "2026-07-07"
+  },
+  {
+    "slug": "llimozi/research-first",
+    "display_name": "Research First",
+    "category": "research",
+    "tags": [
+      "research",
+      "reuse",
+      "architecture"
+    ],
+    "source_type": "github",
+    "source_url": "https://github.com/llimozi/research-first/tree/main",
+    "source_repo": "llimozi/research-first",
+    "source_subpath": "",
+    "description": "Gate new coding and architecture work through evidence-backed reuse research before implementation.",
     "signals": {
       "stars": 0,
       "installs": null
