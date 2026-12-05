@@ -311490,5 +311490,39 @@
     "description": "Inspect and remediate Git supply-chain malware indicators without executing untrusted repository code.",
     "stars": 1,
     "tier": "community"
+  },
+  {
+    "slug": "premierecopilot/video-editing",
+    "name": "Video Editing",
+    "source_repo": "premierecopilot/video-editing-skill",
+    "source_url": "https://github.com/premierecopilot/video-editing-skill/tree/main/skills/video-editing",
+    "subpath": "skills/video-editing",
+    "category": "media",
+    "tags": [
+      "video",
+      "editing",
+      "premiere-pro",
+      "davinci-resolve"
+    ],
+    "description": "Plan, edit, measure, and refine professional video projects in Premiere Pro or DaVinci Resolve with genre-specific pacing and quality checks.",
+    "stars": 0,
+    "tier": "community"
+  },
+  {
+    "slug": "lhducc/mental-model-first",
+    "name": "Mental Model First",
+    "source_repo": "lhducc/mental-model-first",
+    "source_url": "https://github.com/lhducc/mental-model-first/tree/main/skills/mental-model-first",
+    "subpath": "skills/mental-model-first",
+    "category": "education",
+    "tags": [
+      "explain",
+      "learning",
+      "mental-models",
+      "teaching"
+    ],
+    "description": "Explain unfamiliar concepts through concrete mental models, causal mechanisms, and appropriately scoped examples.",
+    "stars": 0,
+    "tier": "community"
   }
 ]
