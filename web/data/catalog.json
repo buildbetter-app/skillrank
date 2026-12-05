@@ -606895,5 +606895,69 @@
     "score": 0,
     "provisional": true,
     "added_at": "2026-07-07"
+  },
+  {
+    "slug": "premierecopilot/video-editing",
+    "display_name": "Video Editing",
+    "category": "media",
+    "tags": [
+      "video",
+      "editing",
+      "premiere-pro",
+      "davinci-resolve"
+    ],
+    "source_type": "github",
+    "source_url": "https://github.com/premierecopilot/video-editing-skill/tree/main/skills/video-editing",
+    "source_repo": "premierecopilot/video-editing-skill",
+    "source_subpath": "skills/video-editing",
+    "description": "Plan, edit, measure, and refine professional video projects in Premiere Pro or DaVinci Resolve with genre-specific pacing and quality checks.",
+    "signals": {
+      "stars": 0,
+      "installs": null
+    },
+    "eval": {
+      "success_delta_pct": null,
+      "token_delta_pct": null,
+      "n_trials": null,
+      "suite": "",
+      "model": "",
+      "eval_tier": "",
+      "tier": "community"
+    },
+    "score": 0,
+    "provisional": true,
+    "added_at": "2026-07-07"
+  },
+  {
+    "slug": "lhducc/mental-model-first",
+    "display_name": "Mental Model First",
+    "category": "education",
+    "tags": [
+      "explain",
+      "learning",
+      "mental-models",
+      "teaching"
+    ],
+    "source_type": "github",
+    "source_url": "https://github.com/lhducc/mental-model-first/tree/main/skills/mental-model-first",
+    "source_repo": "lhducc/mental-model-first",
+    "source_subpath": "skills/mental-model-first",
+    "description": "Explain unfamiliar concepts through concrete mental models, causal mechanisms, and appropriately scoped examples.",
+    "signals": {
+      "stars": 0,
+      "installs": null
+    },
+    "eval": {
+      "success_delta_pct": null,
+      "token_delta_pct": null,
+      "n_trials": null,
+      "suite": "",
+      "model": "",
+      "eval_tier": "",
+      "tier": "community"
+    },
+    "score": 0,
+    "provisional": true,
+    "added_at": "2026-07-07"
   }
 ]

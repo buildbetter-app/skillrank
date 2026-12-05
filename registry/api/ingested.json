@@ -291341,5 +291341,293 @@
     "score": 0,
     "provisional": true,
     "installable": true
+  },
+  {
+    "slug": "premierecopilot/video-editing",
+    "display_name": "Video Editing",
+    "category": "media",
+    "tags": [
+      "video",
+      "editing",
+      "premiere-pro",
+      "davinci-resolve"
+    ],
+    "source_type": "github",
+    "source_url": "https://github.com/premierecopilot/video-editing-skill/tree/main/skills/video-editing",
+    "source_repo": "premierecopilot/video-editing-skill",
+    "source_subpath": "skills/video-editing",
+    "description": "Plan, edit, measure, and refine professional video projects in Premiere Pro or DaVinci Resolve with genre-specific pacing and quality checks.",
+    "tier": "community",
+    "agents": [],
+    "license_spdx": "MIT",
+    "license_url": "https://github.com/premierecopilot/video-editing-skill/blob/dbaff0af5b9f64d6a3cac47731c8e00414911484/LICENSE",
+    "pinned_commit": "dbaff0af5b9f64d6a3cac47731c8e00414911484",
+    "skill_path": "skills/video-editing/SKILL.md",
+    "content_hash": "sha256:ac4f7de2b08f0cff64b84ab514916aa1994a73925bf3d28edbe1527b2932f359",
+    "raw_content_url": "https://raw.githubusercontent.com/premierecopilot/video-editing-skill/dbaff0af5b9f64d6a3cac47731c8e00414911484/skills/video-editing/SKILL.md",
+    "scan_tier": "low",
+    "scan": {
+      "tier": "low",
+      "score": 3,
+      "scanner_version": "1.1.1",
+      "content_hash": "sha256:ac4f7de2b08f0cff64b84ab514916aa1994a73925bf3d28edbe1527b2932f359",
+      "findings": [
+        {
+          "rule": "unpinned-bundled-script",
+          "severity": "info",
+          "excerpt": "PY=$(bash scripts/setup.sh | tail -1)",
+          "line": 45,
+          "why": "This runs `scripts/setup.sh`, a file next to the skill in its source repository. Install copies and hashes only SKILL.md, so that script is fetched from the repository's current state and is not covered by the version this registry pinned."
+        }
+      ]
+    },
+    "package": {
+      "kind": "bundle",
+      "manifest_version": 1,
+      "assets": [
+        {
+          "path": "assets/style-profiles/documentary-explainer.json",
+          "byte_size": 2779,
+          "content_hash": "sha256:107b2b5609859de79fb0ac582f45ce95b7d66dece7cae514662bb9d2895c538d",
+          "raw_content_url": "https://raw.githubusercontent.com/premierecopilot/video-editing-skill/dbaff0af5b9f64d6a3cac47731c8e00414911484/skills/video-editing/assets/style-profiles/documentary-explainer.json"
+        },
+        {
+          "path": "assets/style-profiles/motion-voiceover.json",
+          "byte_size": 2785,
+          "content_hash": "sha256:5522b612caeef56367dab1da19214ffe854a657a158c4def8dccc31fa252d1ce",
+          "raw_content_url": "https://raw.githubusercontent.com/premierecopilot/video-editing-skill/dbaff0af5b9f64d6a3cac47731c8e00414911484/skills/video-editing/assets/style-profiles/motion-voiceover.json"
+        },
+        {
+          "path": "assets/style-profiles/podcast-clips.json",
+          "byte_size": 2511,
+          "content_hash": "sha256:aa92a33891e0efd16f2433d1c2237e56c3f2472d38e484eb68e478d40f9fb236",
+          "raw_content_url": "https://raw.githubusercontent.com/premierecopilot/video-editing-skill/dbaff0af5b9f64d6a3cac47731c8e00414911484/skills/video-editing/assets/style-profiles/podcast-clips.json"
+        },
+        {
+          "path": "assets/style-profiles/reels-talking-head.json",
+          "byte_size": 2789,
+          "content_hash": "sha256:600c2cd61edc098dbed4e6fcdd5aac0ec577367fbb17952dfc202595fdd8eda2",
+          "raw_content_url": "https://raw.githubusercontent.com/premierecopilot/video-editing-skill/dbaff0af5b9f64d6a3cac47731c8e00414911484/skills/video-editing/assets/style-profiles/reels-talking-head.json"
+        },
+        {
+          "path": "assets/style-profiles/youtube-educational.json",
+          "byte_size": 2932,
+          "content_hash": "sha256:712e71445583d2680731a7a0a1ae9e894cfec1b57ea750719b6b01a6bbcf1d04",
+          "raw_content_url": "https://raw.githubusercontent.com/premierecopilot/video-editing-skill/dbaff0af5b9f64d6a3cac47731c8e00414911484/skills/video-editing/assets/style-profiles/youtube-educational.json"
+        },
+        {
+          "path": "references/craft/captions.md",
+          "byte_size": 3448,
+          "content_hash": "sha256:cad5b8e144e6ddd09aad51d41eca19d362648f8fcfdfa2444f78dcfcf3f6119f",
+          "raw_content_url": "https://raw.githubusercontent.com/premierecopilot/video-editing-skill/dbaff0af5b9f64d6a3cac47731c8e00414911484/skills/video-editing/references/craft/captions.md"
+        },
+        {
+          "path": "references/craft/color.md",
+          "byte_size": 1733,
+          "content_hash": "sha256:9375f00a64a505461c1ada42f3e05d311a184ad60c605df9b0d7e9a0e749a8db",
+          "raw_content_url": "https://raw.githubusercontent.com/premierecopilot/video-editing-skill/dbaff0af5b9f64d6a3cac47731c8e00414911484/skills/video-editing/references/craft/color.md"
+        },
+        {
+          "path": "references/craft/composition.md",
+          "byte_size": 4108,
+          "content_hash": "sha256:69f01bfe0bbc2ea25d8d1992fe4ae4c516bb9d5785eb9b475020ccc9e0b28d18",
+          "raw_content_url": "https://raw.githubusercontent.com/premierecopilot/video-editing-skill/dbaff0af5b9f64d6a3cac47731c8e00414911484/skills/video-editing/references/craft/composition.md"
+        },
+        {
+          "path": "references/craft/hook.md",
+          "byte_size": 2600,
+          "content_hash": "sha256:87cb80198d35c53aae48b3a5d8010568e98764f2f72210e6a4b356a3dcdf964e",
+          "raw_content_url": "https://raw.githubusercontent.com/premierecopilot/video-editing-skill/dbaff0af5b9f64d6a3cac47731c8e00414911484/skills/video-editing/references/craft/hook.md"
+        },
+        {
+          "path": "references/craft/motion-graphics.md",
+          "byte_size": 7996,
+          "content_hash": "sha256:432823a41b6790de8b4e93b654c623a37b198829823aec5825ac8c0d93996813",
+          "raw_content_url": "https://raw.githubusercontent.com/premierecopilot/video-editing-skill/dbaff0af5b9f64d6a3cac47731c8e00414911484/skills/video-editing/references/craft/motion-graphics.md"
+        },
+        {
+          "path": "references/craft/sound-design.md",
+          "byte_size": 1604,
+          "content_hash": "sha256:8f5dc59bba0384886973f277422258397bdd4cbfd56327161af6761cc927c71d",
+          "raw_content_url": "https://raw.githubusercontent.com/premierecopilot/video-editing-skill/dbaff0af5b9f64d6a3cac47731c8e00414911484/skills/video-editing/references/craft/sound-design.md"
+        },
+        {
+          "path": "references/craft/transitions.md",
+          "byte_size": 2344,
+          "content_hash": "sha256:8550b43b324f2369508f3ed417d833f91a65599c59bc7c0d8cced52c4aa1f25e",
+          "raw_content_url": "https://raw.githubusercontent.com/premierecopilot/video-editing-skill/dbaff0af5b9f64d6a3cac47731c8e00414911484/skills/video-editing/references/craft/transitions.md"
+        },
+        {
+          "path": "references/genres/documentary-explainer.md",
+          "byte_size": 7394,
+          "content_hash": "sha256:eb781498005d8459ed2dc7bc33d7f36fff6f3e999dd850d832468e5811149f2a",
+          "raw_content_url": "https://raw.githubusercontent.com/premierecopilot/video-editing-skill/dbaff0af5b9f64d6a3cac47731c8e00414911484/skills/video-editing/references/genres/documentary-explainer.md"
+        },
+        {
+          "path": "references/genres/motion-voiceover.md",
+          "byte_size": 3365,
+          "content_hash": "sha256:2d9e64ea24433061c6ef4511c9c917a63c4f1f4185766c3f236324df21a73d02",
+          "raw_content_url": "https://raw.githubusercontent.com/premierecopilot/video-editing-skill/dbaff0af5b9f64d6a3cac47731c8e00414911484/skills/video-editing/references/genres/motion-voiceover.md"
+        },
+        {
+          "path": "references/genres/podcast-clips.md",
+          "byte_size": 3483,
+          "content_hash": "sha256:554bdb42a042701ccfec3be14f6cd0f1c5ed7999ceee17f7da5f27aeb63f55a0",
+          "raw_content_url": "https://raw.githubusercontent.com/premierecopilot/video-editing-skill/dbaff0af5b9f64d6a3cac47731c8e00414911484/skills/video-editing/references/genres/podcast-clips.md"
+        },
+        {
+          "path": "references/genres/reels-talking-head.md",
+          "byte_size": 5395,
+          "content_hash": "sha256:8b8f56587c1db66cf1ad5b408addd045a2d2d0ab498420a9afaccaa79d20892c",
+          "raw_content_url": "https://raw.githubusercontent.com/premierecopilot/video-editing-skill/dbaff0af5b9f64d6a3cac47731c8e00414911484/skills/video-editing/references/genres/reels-talking-head.md"
+        },
+        {
+          "path": "references/genres/youtube-educational.md",
+          "byte_size": 6923,
+          "content_hash": "sha256:6bce5ae8d057d2fc24fbdef38ee891639c02be6589acd177d21c31f2acf26a31",
+          "raw_content_url": "https://raw.githubusercontent.com/premierecopilot/video-editing-skill/dbaff0af5b9f64d6a3cac47731c8e00414911484/skills/video-editing/references/genres/youtube-educational.md"
+        },
+        {
+          "path": "references/mcp-cookbook.md",
+          "byte_size": 3049,
+          "content_hash": "sha256:2c373b30df53b977fd4ed84eb15d09fc8d2837d979dd624bfe59f96b60193d72",
+          "raw_content_url": "https://raw.githubusercontent.com/premierecopilot/video-editing-skill/dbaff0af5b9f64d6a3cac47731c8e00414911484/skills/video-editing/references/mcp-cookbook.md"
+        },
+        {
+          "path": "references/styles/apple-ui.md",
+          "byte_size": 1569,
+          "content_hash": "sha256:91170fd4e2d3b8efadddf999d5055c85c4d05525d4ae0379bc29c37bf4d739f7",
+          "raw_content_url": "https://raw.githubusercontent.com/premierecopilot/video-editing-skill/dbaff0af5b9f64d6a3cac47731c8e00414911484/skills/video-editing/references/styles/apple-ui.md"
+        },
+        {
+          "path": "references/styles/arthur-brooks.md",
+          "byte_size": 2859,
+          "content_hash": "sha256:85067b9ed1688d8067422c36b195f29cb4a647bfa44040c53e5012d46cdbeeb0",
+          "raw_content_url": "https://raw.githubusercontent.com/premierecopilot/video-editing-skill/dbaff0af5b9f64d6a3cac47731c8e00414911484/skills/video-editing/references/styles/arthur-brooks.md"
+        },
+        {
+          "path": "references/styles/callaway.md",
+          "byte_size": 3168,
+          "content_hash": "sha256:c808bc2d9112588e504cc2b62a4544f3c3a706db95626d4dc312f449e618544f",
+          "raw_content_url": "https://raw.githubusercontent.com/premierecopilot/video-editing-skill/dbaff0af5b9f64d6a3cac47731c8e00414911484/skills/video-editing/references/styles/callaway.md"
+        },
+        {
+          "path": "references/styles/iman-gadzhi.md",
+          "byte_size": 3940,
+          "content_hash": "sha256:cc71e3ba7f0bf1a9f0ed7e9354a26db84d0d4f77d62d72e61dcdb556afb288fd",
+          "raw_content_url": "https://raw.githubusercontent.com/premierecopilot/video-editing-skill/dbaff0af5b9f64d6a3cac47731c8e00414911484/skills/video-editing/references/styles/iman-gadzhi.md"
+        },
+        {
+          "path": "references/styles/minimal-white.md",
+          "byte_size": 1664,
+          "content_hash": "sha256:eb250324062916887733a511e3d2b44b9c77aff0a266e696d13d1182a65649ca",
+          "raw_content_url": "https://raw.githubusercontent.com/premierecopilot/video-editing-skill/dbaff0af5b9f64d6a3cac47731c8e00414911484/skills/video-editing/references/styles/minimal-white.md"
+        },
+        {
+          "path": "scripts/analyze.py",
+          "byte_size": 15931,
+          "content_hash": "sha256:fe5a1b25d38c2786045fda0bf13a7b2906373fe91c0881614492919a93dd6eeb",
+          "raw_content_url": "https://raw.githubusercontent.com/premierecopilot/video-editing-skill/dbaff0af5b9f64d6a3cac47731c8e00414911484/skills/video-editing/scripts/analyze.py"
+        },
+        {
+          "path": "scripts/compare.py",
+          "byte_size": 2254,
+          "content_hash": "sha256:1b411252ea2f91d659a86fa6d28d7919244b4597cff726fc551477bee21df4b1",
+          "raw_content_url": "https://raw.githubusercontent.com/premierecopilot/video-editing-skill/dbaff0af5b9f64d6a3cac47731c8e00414911484/skills/video-editing/scripts/compare.py"
+        },
+        {
+          "path": "scripts/setup.sh",
+          "byte_size": 562,
+          "content_hash": "sha256:627cc74be7ced59c5a4c54a1b419709cb8318232ec10afad9101b2fb2ff88996",
+          "raw_content_url": "https://raw.githubusercontent.com/premierecopilot/video-editing-skill/dbaff0af5b9f64d6a3cac47731c8e00414911484/skills/video-editing/scripts/setup.sh"
+        },
+        {
+          "path": "scripts/speech.py",
+          "byte_size": 3497,
+          "content_hash": "sha256:98ac63a1906323fb271f46a9f4d2b0954e18d7822509141ad625c81c5d8bd159",
+          "raw_content_url": "https://raw.githubusercontent.com/premierecopilot/video-editing-skill/dbaff0af5b9f64d6a3cac47731c8e00414911484/skills/video-editing/scripts/speech.py"
+        },
+        {
+          "path": "scripts/transcribe.py",
+          "byte_size": 4635,
+          "content_hash": "sha256:129dc14058226c9e58bd3e64c5662a5c2ab1279e22bbeb6ecf6aaf42a2791b47",
+          "raw_content_url": "https://raw.githubusercontent.com/premierecopilot/video-editing-skill/dbaff0af5b9f64d6a3cac47731c8e00414911484/skills/video-editing/scripts/transcribe.py"
+        }
+      ]
+    },
+    "signals": {
+      "stars": 1,
+      "forks": 0,
+      "installs": null,
+      "pushed_at": "2026-12-05T12:28:29Z"
+    },
+    "score": 3,
+    "provisional": true,
+    "installable": true
+  },
+  {
+    "slug": "lhducc/mental-model-first",
+    "display_name": "Mental Model First",
+    "category": "education",
+    "tags": [
+      "explain",
+      "learning",
+      "mental-models",
+      "teaching"
+    ],
+    "source_type": "github",
+    "source_url": "https://github.com/lhducc/mental-model-first/tree/main/skills/mental-model-first",
+    "source_repo": "lhducc/mental-model-first",
+    "source_subpath": "skills/mental-model-first",
+    "description": "Explain unfamiliar concepts through concrete mental models, causal mechanisms, and appropriately scoped examples.",
+    "tier": "community",
+    "agents": [],
+    "license_spdx": "MIT",
+    "license_url": "https://github.com/lhducc/mental-model-first/blob/08d469f95fc48dc459a7df39c7f83c5bdff76920/LICENSE",
+    "pinned_commit": "08d469f95fc48dc459a7df39c7f83c5bdff76920",
+    "skill_path": "skills/mental-model-first/SKILL.md",
+    "content_hash": "sha256:e86c748db5ce101e7ed87b4ce0f3431b47c3c3f1b510c02258934cc4505af994",
+    "raw_content_url": "https://raw.githubusercontent.com/lhducc/mental-model-first/08d469f95fc48dc459a7df39c7f83c5bdff76920/skills/mental-model-first/SKILL.md",
+    "scan_tier": "safe",
+    "scan": {
+      "tier": "safe",
+      "score": 0,
+      "scanner_version": "1.1.1",
+      "content_hash": "sha256:e86c748db5ce101e7ed87b4ce0f3431b47c3c3f1b510c02258934cc4505af994",
+      "findings": []
+    },
+    "package": {
+      "kind": "bundle",
+      "manifest_version": 1,
+      "assets": [
+        {
+          "path": "references/dynamic-interactive.md",
+          "byte_size": 4570,
+          "content_hash": "sha256:c8df034afcb79cdda817924ce1cf7366ccea56dcf2ba38a8a942f3270f5dd2ab",
+          "raw_content_url": "https://raw.githubusercontent.com/lhducc/mental-model-first/08d469f95fc48dc459a7df39c7f83c5bdff76920/skills/mental-model-first/references/dynamic-interactive.md"
+        },
+        {
+          "path": "references/patterns.md",
+          "byte_size": 3177,
+          "content_hash": "sha256:9077d37b1583619e56750ff869fd44d023a4f117c9d3590bae69c504c38f5ef1",
+          "raw_content_url": "https://raw.githubusercontent.com/lhducc/mental-model-first/08d469f95fc48dc459a7df39c7f83c5bdff76920/skills/mental-model-first/references/patterns.md"
+        },
+        {
+          "path": "references/visual-design.md",
+          "byte_size": 7773,
+          "content_hash": "sha256:1e0998a18d5cad41bc6f8d51dc25062b1a27d269b505f75b6f0008264f2ce283",
+          "raw_content_url": "https://raw.githubusercontent.com/lhducc/mental-model-first/08d469f95fc48dc459a7df39c7f83c5bdff76920/skills/mental-model-first/references/visual-design.md"
+        }
+      ]
+    },
+    "signals": {
+      "stars": 1,
+      "forks": 0,
+      "installs": null,
+      "pushed_at": "2026-12-05T12:25:18Z"
+    },
+    "score": 3,
+    "provisional": true,
+    "installable": true
   }
 ]
