@@ -605627,6 +605627,37 @@
     "added_at": "2026-07-07"
   },
   {
+    "slug": "tartinerlabs/swiftui-specialist",
+    "display_name": "SwiftUI Specialist",
+    "category": "frontend",
+    "tags": [
+      "swiftui",
+      "ios",
+      "performance"
+    ],
+    "source_type": "github",
+    "source_url": "https://github.com/tartinerlabs/skills/tree/main/xcode-skills/swiftui-specialist",
+    "source_repo": "tartinerlabs/skills",
+    "source_subpath": "xcode-skills/swiftui-specialist",
+    "description": "Authoritative SwiftUI guidance for data flow, identity, localization, animation, and soft-deprecated APIs.",
+    "signals": {
+      "stars": 8,
+      "installs": null
+    },
+    "eval": {
+      "success_delta_pct": null,
+      "token_delta_pct": null,
+      "n_trials": null,
+      "suite": "",
+      "model": "",
+      "eval_tier": "",
+      "tier": "community"
+    },
+    "score": 13,
+    "provisional": true,
+    "added_at": "2026-07-07"
+  },
+  {
     "slug": "hex/image-generation",
     "display_name": "Image Generation",
     "category": "ai",
@@ -605809,6 +605840,37 @@
       "tier": "community"
     },
     "score": 9,
+    "provisional": true,
+    "added_at": "2026-07-07"
+  },
+  {
+    "slug": "scopedb/scopedb",
+    "display_name": "ScopeDB",
+    "category": "data",
+    "tags": [
+      "scopedb",
+      "query",
+      "visualization"
+    ],
+    "source_type": "github",
+    "source_url": "https://github.com/scopedb/scopedb-skills/tree/main/skills/scopedb",
+    "source_repo": "scopedb/scopedb-skills",
+    "source_subpath": "skills/scopedb",
+    "description": "Connect to ScopeDB, write and debug ScopeQL, maintain analysis context, and visualize verified results.",
+    "signals": {
+      "stars": 2,
+      "installs": null
+    },
+    "eval": {
+      "success_delta_pct": null,
+      "token_delta_pct": null,
+      "n_trials": null,
+      "suite": "",
+      "model": "",
+      "eval_tier": "",
+      "tier": "community"
+    },
+    "score": 6,
     "provisional": true,
     "added_at": "2026-07-07"
   },
@@ -606943,6 +607005,37 @@
     "source_repo": "lhducc/mental-model-first",
     "source_subpath": "skills/mental-model-first",
     "description": "Explain unfamiliar concepts through concrete mental models, causal mechanisms, and appropriately scoped examples.",
+    "signals": {
+      "stars": 0,
+      "installs": null
+    },
+    "eval": {
+      "success_delta_pct": null,
+      "token_delta_pct": null,
+      "n_trials": null,
+      "suite": "",
+      "model": "",
+      "eval_tier": "",
+      "tier": "community"
+    },
+    "score": 0,
+    "provisional": true,
+    "added_at": "2026-07-07"
+  },
+  {
+    "slug": "langspan/usability-research",
+    "display_name": "Usability Research",
+    "category": "research",
+    "tags": [
+      "usability",
+      "research",
+      "product"
+    ],
+    "source_type": "github",
+    "source_url": "https://github.com/Langspan/skills/tree/main/skills/usability-research",
+    "source_repo": "Langspan/skills",
+    "source_subpath": "skills/usability-research",
+    "description": "Observe representative tasks, diagnose confusion, and test focused corrections with measurable completion evidence.",
     "signals": {
       "stars": 0,
       "installs": null
