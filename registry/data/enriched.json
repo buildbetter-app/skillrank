@@ -649259,6 +649259,107 @@
     }
   },
   {
+    "slug": "tartinerlabs/swiftui-specialist",
+    "display_name": "SwiftUI Specialist",
+    "category": "frontend",
+    "tags": [
+      "swiftui",
+      "ios",
+      "performance"
+    ],
+    "source_type": "github",
+    "source_url": "https://github.com/tartinerlabs/skills/tree/main/xcode-skills/swiftui-specialist",
+    "source_repo": "tartinerlabs/skills",
+    "source_subpath": "xcode-skills/swiftui-specialist",
+    "description": "Authoritative SwiftUI guidance for data flow, identity, localization, animation, and soft-deprecated APIs.",
+    "tier": "community",
+    "agents": [],
+    "license_spdx": "MIT",
+    "license_url": "https://github.com/tartinerlabs/skills/blob/d64d2c0a97432675a1e0393773ad8f7876c29510/LICENSE",
+    "pinned_commit": "d64d2c0a97432675a1e0393773ad8f7876c29510",
+    "skill_path": "xcode-skills/swiftui-specialist/SKILL.md",
+    "content_hash": "sha256:0ef5b3a2a95f43714b4e5e7a07a987341c966911cd9da01bcfbca8041277715f",
+    "raw_content_url": "https://raw.githubusercontent.com/tartinerlabs/skills/d64d2c0a97432675a1e0393773ad8f7876c29510/xcode-skills/swiftui-specialist/SKILL.md",
+    "scan_tier": "safe",
+    "scan": {
+      "tier": "safe",
+      "score": 0,
+      "scanner_version": "1.1.1",
+      "content_hash": "sha256:0ef5b3a2a95f43714b4e5e7a07a987341c966911cd9da01bcfbca8041277715f",
+      "findings": []
+    },
+    "package": {
+      "kind": "bundle",
+      "manifest_version": 1,
+      "assets": [
+        {
+          "path": "references/animations.md",
+          "byte_size": 2736,
+          "content_hash": "sha256:300aa684ffcd871404962f0f9f2c15ac6d33e82ec6e55b02af43e1117be6bb34",
+          "raw_content_url": "https://raw.githubusercontent.com/tartinerlabs/skills/d64d2c0a97432675a1e0393773ad8f7876c29510/xcode-skills/swiftui-specialist/references/animations.md"
+        },
+        {
+          "path": "references/dataflow.md",
+          "byte_size": 34617,
+          "content_hash": "sha256:188908bc3a31f58fe7aa73d5c71f32292c8f3d9af950b7ef29bce4ef5b124a43",
+          "raw_content_url": "https://raw.githubusercontent.com/tartinerlabs/skills/d64d2c0a97432675a1e0393773ad8f7876c29510/xcode-skills/swiftui-specialist/references/dataflow.md"
+        },
+        {
+          "path": "references/environment.md",
+          "byte_size": 40011,
+          "content_hash": "sha256:4333ffacae6e8b9cda8eba5360cf774ab8d34bb1d987bd198c819a76afc8a05e",
+          "raw_content_url": "https://raw.githubusercontent.com/tartinerlabs/skills/d64d2c0a97432675a1e0393773ad8f7876c29510/xcode-skills/swiftui-specialist/references/environment.md"
+        },
+        {
+          "path": "references/foreach.md",
+          "byte_size": 22287,
+          "content_hash": "sha256:8ee7aeada9f5f8c2bd0587e7a9e25144664ba3f659020189a18a81fc53718c84",
+          "raw_content_url": "https://raw.githubusercontent.com/tartinerlabs/skills/d64d2c0a97432675a1e0393773ad8f7876c29510/xcode-skills/swiftui-specialist/references/foreach.md"
+        },
+        {
+          "path": "references/localization.md",
+          "byte_size": 11533,
+          "content_hash": "sha256:204d7d6a101690c9f6f2de4fb2202680f7a78c6828263f60ff50ccbaada03a6a",
+          "raw_content_url": "https://raw.githubusercontent.com/tartinerlabs/skills/d64d2c0a97432675a1e0393773ad8f7876c29510/xcode-skills/swiftui-specialist/references/localization.md"
+        },
+        {
+          "path": "references/modifiers.md",
+          "byte_size": 4550,
+          "content_hash": "sha256:59b85e86c508c7bd088716deae0123a3c301f6e17cc42ee729d499edec309016",
+          "raw_content_url": "https://raw.githubusercontent.com/tartinerlabs/skills/d64d2c0a97432675a1e0393773ad8f7876c29510/xcode-skills/swiftui-specialist/references/modifiers.md"
+        },
+        {
+          "path": "references/soft-deprecated-apis.md",
+          "byte_size": 33381,
+          "content_hash": "sha256:4a23846c9e421e8da5e8864d9180679c833d82a56a807b5bfda81060fdf9f55b",
+          "raw_content_url": "https://raw.githubusercontent.com/tartinerlabs/skills/d64d2c0a97432675a1e0393773ad8f7876c29510/xcode-skills/swiftui-specialist/references/soft-deprecated-apis.md"
+        },
+        {
+          "path": "references/soft-deprecation.md",
+          "byte_size": 4453,
+          "content_hash": "sha256:be3950512a6f33f767f033806b29b811afbbc996c7afaeb339813207ba1acb0e",
+          "raw_content_url": "https://raw.githubusercontent.com/tartinerlabs/skills/d64d2c0a97432675a1e0393773ad8f7876c29510/xcode-skills/swiftui-specialist/references/soft-deprecation.md"
+        },
+        {
+          "path": "references/structure.md",
+          "byte_size": 11638,
+          "content_hash": "sha256:0a0f9f96e1b5265fef5d8116d9de96e91eab0870d272676d07ee356b5fac8980",
+          "raw_content_url": "https://raw.githubusercontent.com/tartinerlabs/skills/d64d2c0a97432675a1e0393773ad8f7876c29510/xcode-skills/swiftui-specialist/references/structure.md"
+        }
+      ]
+    },
+    "signals": {
+      "stars": 8,
+      "forks": 2,
+      "installs": null,
+      "pushed_at": "2026-12-07T12:32:12Z"
+    },
+    "score": 12,
+    "provisional": true,
+    "installable": true,
+    "status": "installable"
+  },
+  {
     "slug": "hex/image-generation",
     "display_name": "Image Generation",
     "category": "ai",
@@ -649389,6 +649490,119 @@
       "stars": 4,
       "forks": null
     }
+  },
+  {
+    "slug": "scopedb/scopedb",
+    "display_name": "ScopeDB",
+    "category": "data",
+    "tags": [
+      "scopedb",
+      "query",
+      "visualization"
+    ],
+    "source_type": "github",
+    "source_url": "https://github.com/scopedb/scopedb-skills/tree/main/skills/scopedb",
+    "source_repo": "scopedb/scopedb-skills",
+    "source_subpath": "skills/scopedb",
+    "description": "Connect to ScopeDB, write and debug ScopeQL, maintain analysis context, and visualize verified results.",
+    "tier": "community",
+    "agents": [],
+    "license_spdx": "Apache-2.0",
+    "license_url": "https://github.com/scopedb/scopedb-skills/blob/d53daf36c85e2fd525d66a3d5f3d7ea70bcc8a66/LICENSE",
+    "pinned_commit": "d53daf36c85e2fd525d66a3d5f3d7ea70bcc8a66",
+    "skill_path": "skills/scopedb/SKILL.md",
+    "content_hash": "sha256:e5d7acbc44bcfdb109091d295897710eff74eccf7bdb5f546829096d2a1775ea",
+    "raw_content_url": "https://raw.githubusercontent.com/scopedb/scopedb-skills/d53daf36c85e2fd525d66a3d5f3d7ea70bcc8a66/skills/scopedb/SKILL.md",
+    "scan_tier": "safe",
+    "scan": {
+      "tier": "safe",
+      "score": 0,
+      "scanner_version": "1.1.1",
+      "content_hash": "sha256:e5d7acbc44bcfdb109091d295897710eff74eccf7bdb5f546829096d2a1775ea",
+      "findings": []
+    },
+    "package": {
+      "kind": "bundle",
+      "manifest_version": 1,
+      "assets": [
+        {
+          "path": "agents/openai.yaml",
+          "byte_size": 296,
+          "content_hash": "sha256:8d78ab2250e1314e644aac3937a001f623efa9853e7f93e0835b8f60b3fa3989",
+          "raw_content_url": "https://raw.githubusercontent.com/scopedb/scopedb-skills/d53daf36c85e2fd525d66a3d5f3d7ea70bcc8a66/skills/scopedb/agents/openai.yaml"
+        },
+        {
+          "path": "references/documentation.md",
+          "byte_size": 1427,
+          "content_hash": "sha256:5f69a0ca4b17bf94fc8977019568367312f2301b5cedd6face646073b3ed8fd6",
+          "raw_content_url": "https://raw.githubusercontent.com/scopedb/scopedb-skills/d53daf36c85e2fd525d66a3d5f3d7ea70bcc8a66/skills/scopedb/references/documentation.md"
+        },
+        {
+          "path": "references/query/cli.md",
+          "byte_size": 7921,
+          "content_hash": "sha256:026ab5f67995f70d2ee422bdaa6f2e41533c496e3117c67e762959975d577627",
+          "raw_content_url": "https://raw.githubusercontent.com/scopedb/scopedb-skills/d53daf36c85e2fd525d66a3d5f3d7ea70bcc8a66/skills/scopedb/references/query/cli.md"
+        },
+        {
+          "path": "references/query/index.md",
+          "byte_size": 6053,
+          "content_hash": "sha256:4c8ec9dc84edf6a3726da3ab1f2e860c574fa3353bdbf2c9f63c46cb4dc9d678",
+          "raw_content_url": "https://raw.githubusercontent.com/scopedb/scopedb-skills/d53daf36c85e2fd525d66a3d5f3d7ea70bcc8a66/skills/scopedb/references/query/index.md"
+        },
+        {
+          "path": "references/scopeql/index.md",
+          "byte_size": 4889,
+          "content_hash": "sha256:ada331eae1b88b61a10c82c1c0ebe6ca046b60a54173aa2632ae00bee7416334",
+          "raw_content_url": "https://raw.githubusercontent.com/scopedb/scopedb-skills/d53daf36c85e2fd525d66a3d5f3d7ea70bcc8a66/skills/scopedb/references/scopeql/index.md"
+        },
+        {
+          "path": "references/visualize/charts.md",
+          "byte_size": 3252,
+          "content_hash": "sha256:cee5306f2af0cfc69223c1a979e29f60289c6b52d19bae50c46b61c769cf0b4b",
+          "raw_content_url": "https://raw.githubusercontent.com/scopedb/scopedb-skills/d53daf36c85e2fd525d66a3d5f3d7ea70bcc8a66/skills/scopedb/references/visualize/charts.md"
+        },
+        {
+          "path": "references/visualize/delivery.md",
+          "byte_size": 1925,
+          "content_hash": "sha256:dac098272da557a171686ec0a8788b5cad69b73bd07d5238e7be5a35c70aea04",
+          "raw_content_url": "https://raw.githubusercontent.com/scopedb/scopedb-skills/d53daf36c85e2fd525d66a3d5f3d7ea70bcc8a66/skills/scopedb/references/visualize/delivery.md"
+        },
+        {
+          "path": "references/visualize/hosts.md",
+          "byte_size": 835,
+          "content_hash": "sha256:b1ac97ce9bc67e4a43cc8bbe00db354f185a01d93fa4e4fd162fd7363f64f6d2",
+          "raw_content_url": "https://raw.githubusercontent.com/scopedb/scopedb-skills/d53daf36c85e2fd525d66a3d5f3d7ea70bcc8a66/skills/scopedb/references/visualize/hosts.md"
+        },
+        {
+          "path": "references/visualize/index.md",
+          "byte_size": 1890,
+          "content_hash": "sha256:ed8a25c6e2aff3633aa80014042b0f14efe94edeffe058ad1878290ad3184f23",
+          "raw_content_url": "https://raw.githubusercontent.com/scopedb/scopedb-skills/d53daf36c85e2fd525d66a3d5f3d7ea70bcc8a66/skills/scopedb/references/visualize/index.md"
+        },
+        {
+          "path": "references/visualize/results.md",
+          "byte_size": 2427,
+          "content_hash": "sha256:58c986f345b7510080ed185c14cd09adbba88caff1be4164c3a30169d2dfaca2",
+          "raw_content_url": "https://raw.githubusercontent.com/scopedb/scopedb-skills/d53daf36c85e2fd525d66a3d5f3d7ea70bcc8a66/skills/scopedb/references/visualize/results.md"
+        },
+        {
+          "path": "references/visualize/runtime.md",
+          "byte_size": 1508,
+          "content_hash": "sha256:ca1b2ca41205c17cf412e04ed45a60408f98e51b0afa173b82a01de23e6c02b6",
+          "raw_content_url": "https://raw.githubusercontent.com/scopedb/scopedb-skills/d53daf36c85e2fd525d66a3d5f3d7ea70bcc8a66/skills/scopedb/references/visualize/runtime.md"
+        }
+      ]
+    },
+    "signals": {
+      "stars": 2,
+      "forks": 0,
+      "installs": null,
+      "pushed_at": "2026-12-07T12:33:51Z"
+    },
+    "score": 5,
+    "provisional": true,
+    "installable": true,
+    "status": "installable"
   },
   {
     "slug": "raimondasl/isitdone",
@@ -650195,5 +650409,64 @@
       "stars": 0,
       "forks": null
     }
+  },
+  {
+    "slug": "langspan/usability-research",
+    "display_name": "Usability Research",
+    "category": "research",
+    "tags": [
+      "usability",
+      "research",
+      "product"
+    ],
+    "source_type": "github",
+    "source_url": "https://github.com/Langspan/skills/tree/main/skills/usability-research",
+    "source_repo": "Langspan/skills",
+    "source_subpath": "skills/usability-research",
+    "description": "Observe representative tasks, diagnose confusion, and test focused corrections with measurable completion evidence.",
+    "tier": "community",
+    "agents": [],
+    "license_spdx": "Apache-2.0",
+    "license_url": "https://github.com/Langspan/skills/blob/1726340a2cfe0672e71423a459c8254c4a2a1439/LICENSE",
+    "pinned_commit": "1726340a2cfe0672e71423a459c8254c4a2a1439",
+    "skill_path": "skills/usability-research/SKILL.md",
+    "content_hash": "sha256:ca41eca21de48a5659736cfbdf1c753743201dfea6500fcc65a80454e33b16ac",
+    "raw_content_url": "https://raw.githubusercontent.com/Langspan/skills/1726340a2cfe0672e71423a459c8254c4a2a1439/skills/usability-research/SKILL.md",
+    "scan_tier": "safe",
+    "scan": {
+      "tier": "safe",
+      "score": 0,
+      "scanner_version": "1.1.1",
+      "content_hash": "sha256:ca41eca21de48a5659736cfbdf1c753743201dfea6500fcc65a80454e33b16ac",
+      "findings": []
+    },
+    "package": {
+      "kind": "bundle",
+      "manifest_version": 1,
+      "assets": [
+        {
+          "path": "agents/openai.yaml",
+          "byte_size": 236,
+          "content_hash": "sha256:b97d3e06b790c79191bab902b310545205dd9d69553958d1cb6068a2c18a44aa",
+          "raw_content_url": "https://raw.githubusercontent.com/Langspan/skills/1726340a2cfe0672e71423a459c8254c4a2a1439/skills/usability-research/agents/openai.yaml"
+        },
+        {
+          "path": "references/provenance.md",
+          "byte_size": 2023,
+          "content_hash": "sha256:d26405fed26e66a7a8cf0451ba266cffd44ef6a5f0181b574adcded4b396c286",
+          "raw_content_url": "https://raw.githubusercontent.com/Langspan/skills/1726340a2cfe0672e71423a459c8254c4a2a1439/skills/usability-research/references/provenance.md"
+        }
+      ]
+    },
+    "signals": {
+      "stars": 0,
+      "forks": 0,
+      "installs": null,
+      "pushed_at": "2026-12-07T12:30:30Z"
+    },
+    "score": 0,
+    "provisional": true,
+    "installable": true,
+    "status": "installable"
   }
 ]
