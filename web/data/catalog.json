@@ -607052,5 +607052,98 @@
     "score": 0,
     "provisional": true,
     "added_at": "2026-07-07"
+  },
+  {
+    "slug": "prathams1/product-hunt-launch-sprint",
+    "display_name": "Product Hunt Launch Sprint",
+    "category": "marketing",
+    "tags": [
+      "product-hunt",
+      "launch",
+      "research"
+    ],
+    "source_type": "github",
+    "source_url": "https://github.com/PrathamS1/product-hunt-launch-sprint/tree/main/skills/product-hunt-launch-sprint",
+    "source_repo": "PrathamS1/product-hunt-launch-sprint",
+    "source_subpath": "skills/product-hunt-launch-sprint",
+    "description": "Ground a Product Hunt launch sprint in primary product sources, public market research, and explicit draft or scheduling authorization.",
+    "signals": {
+      "stars": 0,
+      "installs": null
+    },
+    "eval": {
+      "success_delta_pct": null,
+      "token_delta_pct": null,
+      "n_trials": null,
+      "suite": "",
+      "model": "",
+      "eval_tier": "",
+      "tier": "community"
+    },
+    "score": 0,
+    "provisional": true,
+    "added_at": "2026-07-07"
+  },
+  {
+    "slug": "humzabasharat/voice-clean",
+    "display_name": "Voice Clean",
+    "category": "audio",
+    "tags": [
+      "audio",
+      "voice",
+      "cleanup"
+    ],
+    "source_type": "github",
+    "source_url": "https://github.com/HumzaBasharat/editing-skills/tree/main/skills/voice-clean",
+    "source_repo": "HumzaBasharat/editing-skills",
+    "source_subpath": "skills/voice-clean",
+    "description": "Analyze and clean speech audio with local noise reduction, stereo repair, tone enhancement, and loudness mastering workflows.",
+    "signals": {
+      "stars": 0,
+      "installs": null
+    },
+    "eval": {
+      "success_delta_pct": null,
+      "token_delta_pct": null,
+      "n_trials": null,
+      "suite": "",
+      "model": "",
+      "eval_tier": "",
+      "tier": "community"
+    },
+    "score": 0,
+    "provisional": true,
+    "added_at": "2026-07-07"
+  },
+  {
+    "slug": "agentfirsthq/ai-visibility",
+    "display_name": "AI Visibility",
+    "category": "marketing",
+    "tags": [
+      "seo",
+      "ai-visibility",
+      "analytics"
+    ],
+    "source_type": "github",
+    "source_url": "https://github.com/agentfirsthq/agentic-seo-skills/tree/main/skills/ai-visibility",
+    "source_repo": "agentfirsthq/agentic-seo-skills",
+    "source_subpath": "skills/ai-visibility",
+    "description": "Measure brand mentions, citations, and recommendations across answer engines and track changes against prior runs.",
+    "signals": {
+      "stars": 0,
+      "installs": null
+    },
+    "eval": {
+      "success_delta_pct": null,
+      "token_delta_pct": null,
+      "n_trials": null,
+      "suite": "",
+      "model": "",
+      "eval_tier": "",
+      "tier": "community"
+    },
+    "score": 0,
+    "provisional": true,
+    "added_at": "2026-07-07"
   }
 ]

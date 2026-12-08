@@ -650468,5 +650468,219 @@
     "provisional": true,
     "installable": true,
     "status": "installable"
+  },
+  {
+    "slug": "prathams1/product-hunt-launch-sprint",
+    "display_name": "Product Hunt Launch Sprint",
+    "category": "marketing",
+    "tags": [
+      "product-hunt",
+      "launch",
+      "research"
+    ],
+    "source_type": "github",
+    "source_url": "https://github.com/PrathamS1/product-hunt-launch-sprint/tree/main/skills/product-hunt-launch-sprint",
+    "source_repo": "PrathamS1/product-hunt-launch-sprint",
+    "source_subpath": "skills/product-hunt-launch-sprint",
+    "description": "Ground a Product Hunt launch sprint in primary product sources, public market research, and explicit draft or scheduling authorization.",
+    "tier": "community",
+    "agents": [],
+    "license_spdx": "MIT",
+    "license_url": "https://github.com/PrathamS1/product-hunt-launch-sprint/blob/d11298aeb9e21483f7f479fcafb7b08bcfb227bd/LICENSE",
+    "pinned_commit": "d11298aeb9e21483f7f479fcafb7b08bcfb227bd",
+    "skill_path": "skills/product-hunt-launch-sprint/SKILL.md",
+    "content_hash": "sha256:06cc2f55c713c69413613588a72d1fce9d973ddf22fda1a5fc9a2d3ee5440b39",
+    "raw_content_url": "https://raw.githubusercontent.com/PrathamS1/product-hunt-launch-sprint/d11298aeb9e21483f7f479fcafb7b08bcfb227bd/skills/product-hunt-launch-sprint/SKILL.md",
+    "scan_tier": "safe",
+    "scan": {
+      "tier": "safe",
+      "score": 0,
+      "scanner_version": "1.1.1",
+      "content_hash": "sha256:06cc2f55c713c69413613588a72d1fce9d973ddf22fda1a5fc9a2d3ee5440b39",
+      "findings": []
+    },
+    "package": {
+      "kind": "bundle",
+      "manifest_version": 1,
+      "assets": [
+        {
+          "path": "references/anti-slop-copy-guide.md",
+          "byte_size": 3814,
+          "content_hash": "sha256:6c2319dc05fc8daae72fbb7692f45e16338f74859f62ad2c5e019e2448561bf3",
+          "raw_content_url": "https://raw.githubusercontent.com/PrathamS1/product-hunt-launch-sprint/d11298aeb9e21483f7f479fcafb7b08bcfb227bd/skills/product-hunt-launch-sprint/references/anti-slop-copy-guide.md"
+        },
+        {
+          "path": "references/distribution-by-audience.md",
+          "byte_size": 3873,
+          "content_hash": "sha256:c8ef36e94740ed70b416dfca5caf56c54e0ac628ad3dbe127645b50f73985c8e",
+          "raw_content_url": "https://raw.githubusercontent.com/PrathamS1/product-hunt-launch-sprint/d11298aeb9e21483f7f479fcafb7b08bcfb227bd/skills/product-hunt-launch-sprint/references/distribution-by-audience.md"
+        },
+        {
+          "path": "references/mcp-research-workflow.md",
+          "byte_size": 3513,
+          "content_hash": "sha256:eb929db761c40937c7c31d713344dec4cf052056243280ada4e8b15678bb37ea",
+          "raw_content_url": "https://raw.githubusercontent.com/PrathamS1/product-hunt-launch-sprint/d11298aeb9e21483f7f479fcafb7b08bcfb227bd/skills/product-hunt-launch-sprint/references/mcp-research-workflow.md"
+        },
+        {
+          "path": "references/sprint-output-template.md",
+          "byte_size": 3250,
+          "content_hash": "sha256:7d55ced768710bd6ebc70645aa9ae2a284aacc059fb6b7428a6ff0d41563c034",
+          "raw_content_url": "https://raw.githubusercontent.com/PrathamS1/product-hunt-launch-sprint/d11298aeb9e21483f7f479fcafb7b08bcfb227bd/skills/product-hunt-launch-sprint/references/sprint-output-template.md"
+        }
+      ]
+    },
+    "signals": {
+      "stars": 0,
+      "forks": 0,
+      "installs": null,
+      "pushed_at": "2026-12-08T12:36:17Z"
+    },
+    "score": 0,
+    "provisional": true,
+    "installable": true,
+    "status": "installable"
+  },
+  {
+    "slug": "humzabasharat/voice-clean",
+    "display_name": "Voice Clean",
+    "category": "audio",
+    "tags": [
+      "audio",
+      "voice",
+      "cleanup"
+    ],
+    "source_type": "github",
+    "source_url": "https://github.com/HumzaBasharat/editing-skills/tree/main/skills/voice-clean",
+    "source_repo": "HumzaBasharat/editing-skills",
+    "source_subpath": "skills/voice-clean",
+    "description": "Analyze and clean speech audio with local noise reduction, stereo repair, tone enhancement, and loudness mastering workflows.",
+    "tier": "community",
+    "agents": [],
+    "license_spdx": "MIT",
+    "license_url": "https://github.com/HumzaBasharat/editing-skills/blob/cdb6b4d727c2648513a027ebc601bc002cc4e5e8/LICENSE",
+    "pinned_commit": "cdb6b4d727c2648513a027ebc601bc002cc4e5e8",
+    "skill_path": "skills/voice-clean/SKILL.md",
+    "content_hash": "sha256:7fc9c36ffe255826e58bf8a4c536864e7bb51085199615f419a865d698e0381c",
+    "raw_content_url": "https://raw.githubusercontent.com/HumzaBasharat/editing-skills/cdb6b4d727c2648513a027ebc601bc002cc4e5e8/skills/voice-clean/SKILL.md",
+    "scan_tier": "low",
+    "scan": {
+      "tier": "low",
+      "score": 3,
+      "scanner_version": "1.1.1",
+      "content_hash": "sha256:7fc9c36ffe255826e58bf8a4c536864e7bb51085199615f419a865d698e0381c",
+      "findings": [
+        {
+          "rule": "unpinned-bundled-script",
+          "severity": "info",
+          "excerpt": "- **Executable CLI**: [scripts/voice-clean](./scripts/voice-clean) (wraps [scripts/voice_clean.py](./scripts/voice_clean.py) in its dedicated `.venv`)",
+          "line": 20,
+          "why": "This runs `./scripts/voice-clean`, a file next to the skill in its source repository. Install copies and hashes only SKILL.md, so that script is fetched from the repository's current state and is not covered by the version this registry pinned."
+        }
+      ]
+    },
+    "package": {
+      "kind": "bundle",
+      "manifest_version": 1,
+      "assets": [
+        {
+          "path": "README.md",
+          "byte_size": 2427,
+          "content_hash": "sha256:17ed899dbfb4b2f5b2dad9de391a4710ea1ff0b21d0f3775e906c8399de84b18",
+          "raw_content_url": "https://raw.githubusercontent.com/HumzaBasharat/editing-skills/cdb6b4d727c2648513a027ebc601bc002cc4e5e8/skills/voice-clean/README.md"
+        },
+        {
+          "path": "references/profiles-and-presets.md",
+          "byte_size": 7767,
+          "content_hash": "sha256:aa9b93e342eaf9f7c281dcbdc61dd916f7a9b8bdda01c3b816097c552b86da95",
+          "raw_content_url": "https://raw.githubusercontent.com/HumzaBasharat/editing-skills/cdb6b4d727c2648513a027ebc601bc002cc4e5e8/skills/voice-clean/references/profiles-and-presets.md"
+        },
+        {
+          "path": "references/workflow-integration.md",
+          "byte_size": 3755,
+          "content_hash": "sha256:5ee9ad73eaccc1f29a64dab338a5d6e6fac5f46f76243780618ede2a78d7fa26",
+          "raw_content_url": "https://raw.githubusercontent.com/HumzaBasharat/editing-skills/cdb6b4d727c2648513a027ebc601bc002cc4e5e8/skills/voice-clean/references/workflow-integration.md"
+        },
+        {
+          "path": "requirements.txt",
+          "byte_size": 65,
+          "content_hash": "sha256:232f9e25f73c919ab06258b762c836d73336a7ce59ef9678620fe7916f1d405d",
+          "raw_content_url": "https://raw.githubusercontent.com/HumzaBasharat/editing-skills/cdb6b4d727c2648513a027ebc601bc002cc4e5e8/skills/voice-clean/requirements.txt"
+        },
+        {
+          "path": "resources/models/bd.rnnn",
+          "byte_size": 299693,
+          "content_hash": "sha256:ae3f7411e1e6a884f839a4a145c394408398f09854dbc1216ee02faafc98a17b",
+          "raw_content_url": "https://raw.githubusercontent.com/HumzaBasharat/editing-skills/cdb6b4d727c2648513a027ebc601bc002cc4e5e8/skills/voice-clean/resources/models/bd.rnnn"
+        },
+        {
+          "path": "resources/models/cb.rnnn",
+          "byte_size": 299741,
+          "content_hash": "sha256:f1357c4e5be9dee8467bead486dfced2d75b640c26ad0b594fa7f102322371d9",
+          "raw_content_url": "https://raw.githubusercontent.com/HumzaBasharat/editing-skills/cdb6b4d727c2648513a027ebc601bc002cc4e5e8/skills/voice-clean/resources/models/cb.rnnn"
+        },
+        {
+          "path": "resources/models/lq.rnnn",
+          "byte_size": 297041,
+          "content_hash": "sha256:1957528b752799fddf06270bc5469af7cf54c3badc358544ae2abed730943ff9",
+          "raw_content_url": "https://raw.githubusercontent.com/HumzaBasharat/editing-skills/cdb6b4d727c2648513a027ebc601bc002cc4e5e8/skills/voice-clean/resources/models/lq.rnnn"
+        },
+        {
+          "path": "resources/models/mp.rnnn",
+          "byte_size": 296861,
+          "content_hash": "sha256:4e84a448a4baf937992aaf4d10c8258007ec5d24219b6647dfd5fb4b563ad231",
+          "raw_content_url": "https://raw.githubusercontent.com/HumzaBasharat/editing-skills/cdb6b4d727c2648513a027ebc601bc002cc4e5e8/skills/voice-clean/resources/models/mp.rnnn"
+        },
+        {
+          "path": "resources/models/sh.rnnn",
+          "byte_size": 297646,
+          "content_hash": "sha256:70bb6685eb0c2a1d18e2918dca3fbfbd39317010b1802eb1b6ea73a92f3fdec0",
+          "raw_content_url": "https://raw.githubusercontent.com/HumzaBasharat/editing-skills/cdb6b4d727c2648513a027ebc601bc002cc4e5e8/skills/voice-clean/resources/models/sh.rnnn"
+        },
+        {
+          "path": "scripts/voice_clean.py",
+          "byte_size": 82223,
+          "content_hash": "sha256:c44bd3b0ad2e7a793bdb400bd3174c21f7ec5bcf9acbec88ffb3bc7001513a2e",
+          "raw_content_url": "https://raw.githubusercontent.com/HumzaBasharat/editing-skills/cdb6b4d727c2648513a027ebc601bc002cc4e5e8/skills/voice-clean/scripts/voice_clean.py"
+        },
+        {
+          "path": "scripts/voice-clean",
+          "byte_size": 548,
+          "content_hash": "sha256:e75e13cd16fff0ddd27f5bcc7d2bad3148f0cc22dc24f5127ad3c5e271b79b06",
+          "raw_content_url": "https://raw.githubusercontent.com/HumzaBasharat/editing-skills/cdb6b4d727c2648513a027ebc601bc002cc4e5e8/skills/voice-clean/scripts/voice-clean"
+        }
+      ]
+    },
+    "signals": {
+      "stars": 0,
+      "forks": 0,
+      "installs": null,
+      "pushed_at": "2026-12-08T12:36:05Z"
+    },
+    "score": 0,
+    "provisional": true,
+    "installable": true,
+    "status": "installable"
+  },
+  {
+    "slug": "agentfirsthq/ai-visibility",
+    "display_name": "AI Visibility",
+    "category": "marketing",
+    "tags": [
+      "seo",
+      "ai-visibility",
+      "analytics"
+    ],
+    "source_type": "github",
+    "source_url": "https://github.com/agentfirsthq/agentic-seo-skills/tree/main/skills/ai-visibility",
+    "source_repo": "agentfirsthq/agentic-seo-skills",
+    "source_subpath": "skills/ai-visibility",
+    "description": "Measure brand mentions, citations, and recommendations across answer engines and track changes against prior runs.",
+    "tier": "community",
+    "agents": [],
+    "status": "repo_unreachable",
+    "signals": {
+      "stars": 0,
+      "forks": null
+    }
   }
 ]
