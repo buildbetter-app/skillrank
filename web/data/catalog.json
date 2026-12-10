@@ -605937,6 +605937,38 @@
     "added_at": "2026-07-07"
   },
   {
+    "slug": "hongyu-chern/model-upgrade-audit",
+    "display_name": "Model Upgrade Audit",
+    "category": "development",
+    "tags": [
+      "audit",
+      "agents",
+      "migration",
+      "safety"
+    ],
+    "source_type": "github",
+    "source_url": "https://github.com/HongyuChern/model-upgrade-audit/tree/main",
+    "source_repo": "HongyuChern/model-upgrade-audit",
+    "source_subpath": "",
+    "description": "Audit agent prompts, skills, and harnesses for stale scaffolding, migration regressions, and missing controls with evidence-backed, scoped recommendations.",
+    "signals": {
+      "stars": 1,
+      "installs": null
+    },
+    "eval": {
+      "success_delta_pct": null,
+      "token_delta_pct": null,
+      "n_trials": null,
+      "suite": "",
+      "model": "",
+      "eval_tier": "",
+      "tier": "community"
+    },
+    "score": 4,
+    "provisional": true,
+    "added_at": "2026-07-07"
+  },
+  {
     "slug": "buildbetter-app/align-product-stakeholders",
     "display_name": "align-product-stakeholders",
     "category": "other",

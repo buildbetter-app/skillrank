@@ -311620,5 +311620,17 @@
     "description": "Measure brand mentions, citations, and recommendations across answer engines and track changes against prior runs.",
     "stars": 0,
     "tier": "community"
+  },
+  {
+    "slug": "hongyu-chern/model-upgrade-audit",
+    "name": "Model Upgrade Audit",
+    "source_repo": "HongyuChern/model-upgrade-audit",
+    "source_url": "https://github.com/HongyuChern/model-upgrade-audit/tree/main",
+    "subpath": "",
+    "category": "development",
+    "tags": ["audit", "agents", "migration", "safety"],
+    "description": "Audit agent prompts, skills, and harnesses for stale scaffolding, migration regressions, and missing controls with evidence-backed, scoped recommendations.",
+    "stars": 1,
+    "tier": "community"
   }
 ]
