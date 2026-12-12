@@ -584805,6 +584805,37 @@
     "added_at": "2026-07-07"
   },
   {
+    "slug": "velapulse/deep-code-review",
+    "display_name": "Deep Code Review",
+    "category": "development",
+    "tags": [
+      "code-review",
+      "regression",
+      "design"
+    ],
+    "source_type": "github",
+    "source_url": "https://github.com/velapulse/deep-code-review/tree/main",
+    "source_repo": "velapulse/deep-code-review",
+    "source_subpath": "",
+    "description": "Run evidence-driven code reviews with regression checks, design dimensions, trigger paths, and explicit verification boundaries.",
+    "signals": {
+      "stars": 25,
+      "installs": null
+    },
+    "eval": {
+      "success_delta_pct": null,
+      "token_delta_pct": null,
+      "n_trials": null,
+      "suite": "",
+      "model": "",
+      "eval_tier": "",
+      "tier": "community"
+    },
+    "score": 19,
+    "provisional": true,
+    "added_at": "2026-07-07"
+  },
+  {
     "slug": "interfluve-wav/karpathy-guidelines",
     "display_name": "Karpathy Guidelines",
     "category": "document",
@@ -607161,6 +607192,68 @@
     "source_repo": "agentfirsthq/agentic-seo-skills",
     "source_subpath": "skills/ai-visibility",
     "description": "Measure brand mentions, citations, and recommendations across answer engines and track changes against prior runs.",
+    "signals": {
+      "stars": 0,
+      "installs": null
+    },
+    "eval": {
+      "success_delta_pct": null,
+      "token_delta_pct": null,
+      "n_trials": null,
+      "suite": "",
+      "model": "",
+      "eval_tier": "",
+      "tier": "community"
+    },
+    "score": 0,
+    "provisional": true,
+    "added_at": "2026-07-07"
+  },
+  {
+    "slug": "workspace-labs/human-handoff",
+    "display_name": "Human Handoff",
+    "category": "workflow",
+    "tags": [
+      "handoff",
+      "review",
+      "decision"
+    ],
+    "source_type": "github",
+    "source_url": "https://github.com/workspace-labs/human-handoff/tree/main/skills/human-handoff",
+    "source_repo": "workspace-labs/human-handoff",
+    "source_subpath": "skills/human-handoff",
+    "description": "Turn a completed agent handoff into a concise accept, clarify, or reject recommendation using only the supplied report.",
+    "signals": {
+      "stars": 0,
+      "installs": null
+    },
+    "eval": {
+      "success_delta_pct": null,
+      "token_delta_pct": null,
+      "n_trials": null,
+      "suite": "",
+      "model": "",
+      "eval_tier": "",
+      "tier": "community"
+    },
+    "score": 0,
+    "provisional": true,
+    "added_at": "2026-07-07"
+  },
+  {
+    "slug": "nathankazen/anti-slop-design-system",
+    "display_name": "Anti-Slop Design System",
+    "category": "design",
+    "tags": [
+      "design",
+      "ui",
+      "audit"
+    ],
+    "source_type": "github",
+    "source_url": "https://github.com/NathanKazen/anti-slop-skills/tree/main/skills/anti-slop-design-system",
+    "source_repo": "NathanKazen/anti-slop-skills",
+    "source_subpath": "skills/anti-slop-design-system",
+    "description": "Apply deterministic anti-slop quality gates to UI, slides, figures, documents, and motion artifacts with evidence-backed visual and information checks.",
     "signals": {
       "stars": 0,
       "installs": null
