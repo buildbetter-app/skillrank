@@ -118,8 +118,10 @@ def fetch(url, accept="application/vnd.github+json"):
 
 
 def raw_file(repo, branch, path):
+    # No auth header: raw.githubusercontent.com serves public files unauthenticated,
+    # and a Bearer token this environment's proxy rewrites for api.github.com but not
+    # for this host gets forwarded as-is, which GitHub answers with a 404.
     cmd = ["curl", "-sSL", "--max-time", "30",
-           "-H", f"Authorization: Bearer {TOKEN}",
            f"https://raw.githubusercontent.com/{repo}/{branch}/{path}"]
     return subprocess.run(cmd, capture_output=True, text=True).stdout
 
