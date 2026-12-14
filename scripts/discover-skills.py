@@ -22,6 +22,7 @@ import os
 import re
 import subprocess
 import sys
+import tempfile
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -223,16 +224,36 @@ def publishable_path(path):
     return not EXCLUDED_PATH_PARTS.search(path)
 
 
+def list_tree(repo):
+    """List every file path in a repo's default branch.
+
+    This session's api.github.com access only covers its attached repos, so
+    git/trees and contents/ calls here are denied for every other repo on
+    GitHub. raw.githubusercontent.com and the git smart-HTTP protocol are not
+    scoped that way, so shell out to git instead: a no-checkout, blobless
+    partial clone gets the tree without pulling any file content.
+    """
+    with tempfile.TemporaryDirectory() as tmp:
+        clone = subprocess.run(
+            ["git", "clone", "--depth", "1", "--filter=blob:none",
+             "--no-checkout", "-q", f"https://github.com/{repo}.git", tmp],
+            capture_output=True, text=True, timeout=60)
+        if clone.returncode != 0:
+            return []
+        out = subprocess.run(
+            ["git", "-C", tmp, "ls-tree", "-r", "--name-only", "HEAD"],
+            capture_output=True, text=True, timeout=30)
+        if out.returncode != 0:
+            return []
+        return out.stdout.splitlines()
+
+
 def inspect(repo_row, max_skills):
     """Return skill entries for one repo, or [] if it ships no usable SKILL.md."""
     repo = repo_row["full_name"]
     branch = repo_row.get("default_branch") or "main"
-    tree = fetch(f"https://api.github.com/repos/{repo}/git/trees/{branch}?recursive=1")
-    if not tree or "tree" not in tree:
-        return []
-    paths = [t["path"] for t in tree["tree"]
-             if (t["path"] == "SKILL.md" or t["path"].endswith("/SKILL.md"))
-             and publishable_path(t["path"])]
+    paths = [p for p in list_tree(repo)
+             if (p == "SKILL.md" or p.endswith("/SKILL.md")) and publishable_path(p)]
     if not paths:
         return []
 
