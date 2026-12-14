@@ -326112,6 +326112,186 @@
     "installable": true
   },
   {
+    "slug": "nestjs/nestjs-auth",
+    "display_name": "Nestjs Auth",
+    "category": "development",
+    "tags": [
+      "nestjs",
+      "authentication",
+      "authorization"
+    ],
+    "source_type": "github",
+    "source_url": "https://github.com/nestjs/agent-skills/tree/master/plugins/nestjs/skills/nestjs-auth",
+    "source_repo": "nestjs/agent-skills",
+    "source_subpath": "plugins/nestjs/skills/nestjs-auth",
+    "description": "Authentication and authorization patterns for NestJS applications.",
+    "tier": "official",
+    "agents": [],
+    "license_spdx": "MIT",
+    "license_url": "https://github.com/nestjs/agent-skills/blob/5e70f0b0b142d79a3da6004b0e6fd09fb8c260d9/LICENSE",
+    "pinned_commit": "5e70f0b0b142d79a3da6004b0e6fd09fb8c260d9",
+    "skill_path": "plugins/nestjs/skills/nestjs-auth/SKILL.md",
+    "content_hash": "sha256:4d0fef6a6103f31d2a544b8d120bbaadd9721fcf375abef2e9b06bbc8b30ff1d",
+    "raw_content_url": "https://raw.githubusercontent.com/nestjs/agent-skills/5e70f0b0b142d79a3da6004b0e6fd09fb8c260d9/plugins/nestjs/skills/nestjs-auth/SKILL.md",
+    "scan_tier": "low",
+    "scan": {
+      "tier": "low",
+      "score": 0,
+      "scanner_version": "1.1.1",
+      "content_hash": "sha256:4d0fef6a6103f31d2a544b8d120bbaadd9721fcf375abef2e9b06bbc8b30ff1d",
+      "findings": []
+    },
+    "package": {
+      "kind": "bundle",
+      "manifest_version": 1,
+      "assets": [
+        {
+          "path": "references/authentication.md",
+          "byte_size": 16480,
+          "content_hash": "sha256:382256c6d52757bba0d73ebf14f70f5996512cd121fd21f4e669ce9d1391b956",
+          "raw_content_url": "https://raw.githubusercontent.com/nestjs/agent-skills/5e70f0b0b142d79a3da6004b0e6fd09fb8c260d9/plugins/nestjs/skills/nestjs-auth/references/authentication.md"
+        },
+        {
+          "path": "references/authorization.md",
+          "byte_size": 9386,
+          "content_hash": "sha256:f08dd8fda7da3dc86d06496ace816a1f49cc6a4330ab063f43faa12215967ac4",
+          "raw_content_url": "https://raw.githubusercontent.com/nestjs/agent-skills/5e70f0b0b142d79a3da6004b0e6fd09fb8c260d9/plugins/nestjs/skills/nestjs-auth/references/authorization.md"
+        }
+      ]
+    },
+    "signals": {
+      "stars": 190,
+      "forks": 9,
+      "installs": null,
+      "pushed_at": "2026-12-09T07:17:50Z"
+    },
+    "score": 28,
+    "provisional": true,
+    "installable": true
+  },
+  {
+    "slug": "nestjs/nestjs-feature",
+    "display_name": "Nestjs Feature",
+    "category": "development",
+    "tags": [
+      "nestjs",
+      "api",
+      "endpoints"
+    ],
+    "source_type": "github",
+    "source_url": "https://github.com/nestjs/agent-skills/tree/master/plugins/nestjs/skills/nestjs-feature",
+    "source_repo": "nestjs/agent-skills",
+    "source_subpath": "plugins/nestjs/skills/nestjs-feature",
+    "description": "Implement and change NestJS endpoints with validation, errors, and HTTP behavior.",
+    "tier": "official",
+    "agents": [],
+    "license_spdx": "MIT",
+    "license_url": "https://github.com/nestjs/agent-skills/blob/5e70f0b0b142d79a3da6004b0e6fd09fb8c260d9/LICENSE",
+    "pinned_commit": "5e70f0b0b142d79a3da6004b0e6fd09fb8c260d9",
+    "skill_path": "plugins/nestjs/skills/nestjs-feature/SKILL.md",
+    "content_hash": "sha256:4e4ba49da20622fb3a9a3773e36555f82df49df381efdbd826d774512d99a767",
+    "raw_content_url": "https://raw.githubusercontent.com/nestjs/agent-skills/5e70f0b0b142d79a3da6004b0e6fd09fb8c260d9/plugins/nestjs/skills/nestjs-feature/SKILL.md",
+    "scan_tier": "low",
+    "scan": {
+      "tier": "low",
+      "score": 0,
+      "scanner_version": "1.1.1",
+      "content_hash": "sha256:4e4ba49da20622fb3a9a3773e36555f82df49df381efdbd826d774512d99a767",
+      "findings": []
+    },
+    "package": {
+      "kind": "bundle",
+      "manifest_version": 1,
+      "assets": [
+        {
+          "path": "references/http.md",
+          "byte_size": 11735,
+          "content_hash": "sha256:63aeaf64643d98c6f5fb363f5d784d2f564a7643128ea8cae584664b92795844",
+          "raw_content_url": "https://raw.githubusercontent.com/nestjs/agent-skills/5e70f0b0b142d79a3da6004b0e6fd09fb8c260d9/plugins/nestjs/skills/nestjs-feature/references/http.md"
+        },
+        {
+          "path": "references/modules.md",
+          "byte_size": 4753,
+          "content_hash": "sha256:ec77c164d7d031ba3f4b202d382a1322bf791dd27ae98416b3332a71ea7458bc",
+          "raw_content_url": "https://raw.githubusercontent.com/nestjs/agent-skills/5e70f0b0b142d79a3da6004b0e6fd09fb8c260d9/plugins/nestjs/skills/nestjs-feature/references/modules.md"
+        },
+        {
+          "path": "references/structure.md",
+          "byte_size": 9649,
+          "content_hash": "sha256:1d7639692663c392d955d5f655afc29871b1222fa4460a3d2a7c9ece3273d930",
+          "raw_content_url": "https://raw.githubusercontent.com/nestjs/agent-skills/5e70f0b0b142d79a3da6004b0e6fd09fb8c260d9/plugins/nestjs/skills/nestjs-feature/references/structure.md"
+        },
+        {
+          "path": "references/validation.md",
+          "byte_size": 5448,
+          "content_hash": "sha256:c0beaf87d98f524eb23fd814a33b417b10df480f01c551c353c3c059244312cf",
+          "raw_content_url": "https://raw.githubusercontent.com/nestjs/agent-skills/5e70f0b0b142d79a3da6004b0e6fd09fb8c260d9/plugins/nestjs/skills/nestjs-feature/references/validation.md"
+        }
+      ]
+    },
+    "signals": {
+      "stars": 190,
+      "forks": 9,
+      "installs": null,
+      "pushed_at": "2026-12-09T07:17:50Z"
+    },
+    "score": 28,
+    "provisional": true,
+    "installable": true
+  },
+  {
+    "slug": "nestjs/nestjs-testing",
+    "display_name": "Nestjs Testing",
+    "category": "development",
+    "tags": [
+      "nestjs",
+      "testing",
+      "quality"
+    ],
+    "source_type": "github",
+    "source_url": "https://github.com/nestjs/agent-skills/tree/master/plugins/nestjs/skills/nestjs-testing",
+    "source_repo": "nestjs/agent-skills",
+    "source_subpath": "plugins/nestjs/skills/nestjs-testing",
+    "description": "Write and repair NestJS unit, service, and end-to-end tests.",
+    "tier": "official",
+    "agents": [],
+    "license_spdx": "MIT",
+    "license_url": "https://github.com/nestjs/agent-skills/blob/5e70f0b0b142d79a3da6004b0e6fd09fb8c260d9/LICENSE",
+    "pinned_commit": "5e70f0b0b142d79a3da6004b0e6fd09fb8c260d9",
+    "skill_path": "plugins/nestjs/skills/nestjs-testing/SKILL.md",
+    "content_hash": "sha256:2551c531a1bd2e6852c8839fbbe758dd3e804170faae79fbe4e125fbef58f8c2",
+    "raw_content_url": "https://raw.githubusercontent.com/nestjs/agent-skills/5e70f0b0b142d79a3da6004b0e6fd09fb8c260d9/plugins/nestjs/skills/nestjs-testing/SKILL.md",
+    "scan_tier": "safe",
+    "scan": {
+      "tier": "safe",
+      "score": 0,
+      "scanner_version": "1.1.1",
+      "content_hash": "sha256:2551c531a1bd2e6852c8839fbbe758dd3e804170faae79fbe4e125fbef58f8c2",
+      "findings": []
+    },
+    "package": {
+      "kind": "bundle",
+      "manifest_version": 1,
+      "assets": [
+        {
+          "path": "references/testing.md",
+          "byte_size": 6955,
+          "content_hash": "sha256:3d7f7ef27118511d0277b94d9bcca0bbe9ce41abaaf3fa816f94654cea0c99a8",
+          "raw_content_url": "https://raw.githubusercontent.com/nestjs/agent-skills/5e70f0b0b142d79a3da6004b0e6fd09fb8c260d9/plugins/nestjs/skills/nestjs-testing/references/testing.md"
+        }
+      ]
+    },
+    "signals": {
+      "stars": 190,
+      "forks": 9,
+      "installs": null,
+      "pushed_at": "2026-12-09T07:17:50Z"
+    },
+    "score": 28,
+    "provisional": true,
+    "installable": true
+  },
+  {
     "slug": "dgk-dev/cp",
     "display_name": "Cp",
     "category": "meta",

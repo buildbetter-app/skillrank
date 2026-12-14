@@ -409163,6 +409163,99 @@
     "added_at": "2026-07-07"
   },
   {
+    "slug": "nestjs/nestjs-auth",
+    "display_name": "Nestjs Auth",
+    "category": "development",
+    "tags": [
+      "nestjs",
+      "authentication",
+      "authorization"
+    ],
+    "source_type": "github",
+    "source_url": "https://github.com/nestjs/agent-skills/tree/master/plugins/nestjs/skills/nestjs-auth",
+    "source_repo": "nestjs/agent-skills",
+    "source_subpath": "plugins/nestjs/skills/nestjs-auth",
+    "description": "Authentication and authorization patterns for NestJS applications.",
+    "signals": {
+      "stars": 190,
+      "installs": null
+    },
+    "eval": {
+      "success_delta_pct": null,
+      "token_delta_pct": null,
+      "n_trials": null,
+      "suite": "",
+      "model": "",
+      "eval_tier": "",
+      "tier": "official"
+    },
+    "score": 30,
+    "provisional": true,
+    "added_at": "2026-07-07"
+  },
+  {
+    "slug": "nestjs/nestjs-feature",
+    "display_name": "Nestjs Feature",
+    "category": "development",
+    "tags": [
+      "nestjs",
+      "api",
+      "endpoints"
+    ],
+    "source_type": "github",
+    "source_url": "https://github.com/nestjs/agent-skills/tree/master/plugins/nestjs/skills/nestjs-feature",
+    "source_repo": "nestjs/agent-skills",
+    "source_subpath": "plugins/nestjs/skills/nestjs-feature",
+    "description": "Implement and change NestJS endpoints with validation, errors, and HTTP behavior.",
+    "signals": {
+      "stars": 190,
+      "installs": null
+    },
+    "eval": {
+      "success_delta_pct": null,
+      "token_delta_pct": null,
+      "n_trials": null,
+      "suite": "",
+      "model": "",
+      "eval_tier": "",
+      "tier": "official"
+    },
+    "score": 30,
+    "provisional": true,
+    "added_at": "2026-07-07"
+  },
+  {
+    "slug": "nestjs/nestjs-testing",
+    "display_name": "Nestjs Testing",
+    "category": "development",
+    "tags": [
+      "nestjs",
+      "testing",
+      "quality"
+    ],
+    "source_type": "github",
+    "source_url": "https://github.com/nestjs/agent-skills/tree/master/plugins/nestjs/skills/nestjs-testing",
+    "source_repo": "nestjs/agent-skills",
+    "source_subpath": "plugins/nestjs/skills/nestjs-testing",
+    "description": "Write and repair NestJS unit, service, and end-to-end tests.",
+    "signals": {
+      "stars": 190,
+      "installs": null
+    },
+    "eval": {
+      "success_delta_pct": null,
+      "token_delta_pct": null,
+      "n_trials": null,
+      "suite": "",
+      "model": "",
+      "eval_tier": "",
+      "tier": "official"
+    },
+    "score": 30,
+    "provisional": true,
+    "added_at": "2026-07-07"
+  },
+  {
     "slug": "talkstream/ru-check",
     "display_name": "Ru Check",
     "category": "other",
