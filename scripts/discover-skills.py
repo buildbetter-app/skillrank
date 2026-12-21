@@ -138,8 +138,9 @@ _last_search_code_call = [0.0]
 SEARCH_CODE_MIN_INTERVAL = 2.2
 
 
-def search_skill_paths(repo, retries=4):
-    url = f"https://api.github.com/search/code?q=filename:SKILL.md+repo:{repo}&per_page=100"
+def _search_code_page(repo, page, retries=4):
+    url = (f"https://api.github.com/search/code?q=filename:SKILL.md+repo:{repo}"
+           f"&per_page=100&page={page}")
     for attempt in range(retries):
         with _search_code_lock:
             wait = SEARCH_CODE_MIN_INTERVAL - (time.monotonic() - _last_search_code_call[0])
@@ -148,13 +149,38 @@ def search_skill_paths(repo, retries=4):
             _last_search_code_call[0] = time.monotonic()
         data = fetch(url)
         if isinstance(data, dict) and "items" in data:
-            return [it["path"] for it in data["items"]]
+            return data
         msg = data.get("message", "") if isinstance(data, dict) else ""
         if "rate limit" in msg.lower():
             time.sleep(10 * (attempt + 1))
             continue
+        return None
+    return None
+
+
+def search_skill_paths(repo):
+    """All SKILL.md paths in a repo, paginated.
+
+    A single 100-result page silently drops results for any repo shipping
+    more than 100 skills (e.g. monorepos bundling dozens of plugins) — the
+    search API doesn't error, it just returns a partial first page, which
+    previously made every truncated repo's extra skills look "not found" on
+    re-check. GitHub's code search caps at 1000 results total; that's far
+    beyond anything this catalog will see.
+    """
+    first = _search_code_page(repo, 1)
+    if not first:
         return []
-    return []
+    paths = [it["path"] for it in first["items"]]
+    total = first.get("total_count", len(paths))
+    page = 2
+    while len(paths) < total and page <= 10:
+        more = _search_code_page(repo, page)
+        if not more or not more["items"]:
+            break
+        paths.extend(it["path"] for it in more["items"])
+        page += 1
+    return paths
 
 
 def search_repos(query, sort, pages=3):
