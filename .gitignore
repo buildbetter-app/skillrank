@@ -13,3 +13,6 @@
 .vercel/
 site/.vercel/
 logs/
+
+# Scratch output for discover-skills.py / add-discovered-skills.py / etc.
+/.context/

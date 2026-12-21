@@ -22,6 +22,8 @@ import os
 import re
 import subprocess
 import sys
+import threading
+import time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -117,10 +119,68 @@ def fetch(url, accept="application/vnd.github+json"):
 
 
 def raw_file(repo, branch, path):
+    # No Authorization header here: this session's token is scoped to this
+    # repo only, and sending it to raw.githubusercontent.com for another
+    # repo gets a 404 instead of the file. Anonymous reads of public repos
+    # work fine unauthenticated.
     cmd = ["curl", "-sSL", "--max-time", "30",
-           "-H", f"Authorization: Bearer {TOKEN}",
            f"https://raw.githubusercontent.com/{repo}/{branch}/{path}"]
     return subprocess.run(cmd, capture_output=True, text=True).stdout
+
+
+# This session's GitHub token only grants api.github.com access to repos
+# explicitly attached to it, so `GET /repos/{repo}/git/trees` 403s for every
+# repo discovered by search. The Code Search endpoint isn't scoped that way,
+# so it stands in for the tree listing. It's rate-limited to ~30 req/min
+# though, so calls are serialized with a minimum spacing across all threads.
+_search_code_lock = threading.Lock()
+_last_search_code_call = [0.0]
+SEARCH_CODE_MIN_INTERVAL = 2.2
+
+
+def _search_code_page(repo, page, retries=4):
+    url = (f"https://api.github.com/search/code?q=filename:SKILL.md+repo:{repo}"
+           f"&per_page=100&page={page}")
+    for attempt in range(retries):
+        with _search_code_lock:
+            wait = SEARCH_CODE_MIN_INTERVAL - (time.monotonic() - _last_search_code_call[0])
+            if wait > 0:
+                time.sleep(wait)
+            _last_search_code_call[0] = time.monotonic()
+        data = fetch(url)
+        if isinstance(data, dict) and "items" in data:
+            return data
+        msg = data.get("message", "") if isinstance(data, dict) else ""
+        if "rate limit" in msg.lower():
+            time.sleep(10 * (attempt + 1))
+            continue
+        return None
+    return None
+
+
+def search_skill_paths(repo):
+    """All SKILL.md paths in a repo, paginated.
+
+    A single 100-result page silently drops results for any repo shipping
+    more than 100 skills (e.g. monorepos bundling dozens of plugins) — the
+    search API doesn't error, it just returns a partial first page, which
+    previously made every truncated repo's extra skills look "not found" on
+    re-check. GitHub's code search caps at 1000 results total; that's far
+    beyond anything this catalog will see.
+    """
+    first = _search_code_page(repo, 1)
+    if not first:
+        return []
+    paths = [it["path"] for it in first["items"]]
+    total = first.get("total_count", len(paths))
+    page = 2
+    while len(paths) < total and page <= 10:
+        more = _search_code_page(repo, page)
+        if not more or not more["items"]:
+            break
+        paths.extend(it["path"] for it in more["items"])
+        page += 1
+    return paths
 
 
 def search_repos(query, sort, pages=3):
@@ -227,12 +287,9 @@ def inspect(repo_row, max_skills):
     """Return skill entries for one repo, or [] if it ships no usable SKILL.md."""
     repo = repo_row["full_name"]
     branch = repo_row.get("default_branch") or "main"
-    tree = fetch(f"https://api.github.com/repos/{repo}/git/trees/{branch}?recursive=1")
-    if not tree or "tree" not in tree:
-        return []
-    paths = [t["path"] for t in tree["tree"]
-             if (t["path"] == "SKILL.md" or t["path"].endswith("/SKILL.md"))
-             and publishable_path(t["path"])]
+    found = search_skill_paths(repo)
+    paths = [p for p in found
+             if (p == "SKILL.md" or p.endswith("/SKILL.md")) and publishable_path(p)]
     if not paths:
         return []
 
