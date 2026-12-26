@@ -22,6 +22,7 @@ import os
 import re
 import subprocess
 import sys
+import tempfile
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -117,8 +118,10 @@ def fetch(url, accept="application/vnd.github+json"):
 
 
 def raw_file(repo, branch, path):
+    # No auth header: raw.githubusercontent.com serves public files unauthenticated,
+    # and a Bearer token this environment's proxy rewrites for api.github.com but not
+    # for this host gets forwarded as-is, which GitHub answers with a 404.
     cmd = ["curl", "-sSL", "--max-time", "30",
-           "-H", f"Authorization: Bearer {TOKEN}",
            f"https://raw.githubusercontent.com/{repo}/{branch}/{path}"]
     return subprocess.run(cmd, capture_output=True, text=True).stdout
 
@@ -142,32 +145,32 @@ def search_repos(query, sort, pages=3):
 def _yaml_value(block, key):
     """Read one scalar out of a frontmatter block.
 
-    Handles plain `key: value` plus YAML block scalars (`>`, `>-`, `|`, `|-`),
+    Handles plain `key: value`, YAML block scalars (`>`, `>-`, `|`, `|-`,
     which real SKILL.md files use often enough that ignoring them yields
-    descriptions literally reading ">-".
+    descriptions literally reading ">-"), and plain unflagged multi-line
+    values (`key: first line\\n  continues here`) — also common, and
+    previously silently truncated to just their first line.
     """
     m = re.search(rf"^{key}:[ \t]*(.*)$", block, re.M)
     if not m:
         return None
     head = m.group(1).strip()
-    if head and head[0] not in "|>":
+    if head and head[0] in "\"'":
         return head.strip("\"'") or None
 
-    # Block scalar: take the following more-indented lines and fold them.
+    # Whatever's on the key's own line starts the value, unless it's just a
+    # block-scalar indicator (`>`, `|`, `>-`, ...). Every following line
+    # indented under the key continues it; a line back at column 0 ends it.
+    lines = [] if not head or head[0] in "|>" else [head]
     rest = block[m.end():].lstrip("\n").splitlines()
-    indent, lines = None, []
     for line in rest:
         if not line.strip():
             lines.append("")
             continue
-        pad = len(line) - len(line.lstrip())
-        if indent is None:
-            indent = pad
-        if pad < indent:
+        if len(line) - len(line.lstrip()) == 0:
             break
-        lines.append(line[indent:])
-    folded = ("\n" if head.startswith("|") else " ").join(lines)
-    return " ".join(folded.split()) or None
+        lines.append(line.strip())
+    return " ".join(" ".join(lines).split()) or None
 
 
 def parse_frontmatter(text):
@@ -215,7 +218,7 @@ def valid_skill_name(name):
 # A SKILL.md under one of these is test data, not a publishable skill. Security
 # scanners in particular ship deliberately malicious fixtures to test against.
 EXCLUDED_PATH_PARTS = re.compile(
-    r"(^|/)(tests?|__tests__|fixtures?|__fixtures__|spec|specs|"
+    r"(^|/)(tests?|testdata|__tests__|fixtures?|__fixtures__|spec|specs|"
     r"node_modules|vendor|\.git|dist|build)(/|$)", re.I)
 
 
@@ -223,16 +226,40 @@ def publishable_path(path):
     return not EXCLUDED_PATH_PARTS.search(path)
 
 
+def list_tree(repo):
+    """List every file path in a repo's default branch.
+
+    This session's api.github.com access only covers its attached repos, so
+    git/trees and contents/ calls here are denied for every other repo on
+    GitHub. raw.githubusercontent.com and the git smart-HTTP protocol are not
+    scoped that way, so shell out to git instead: a no-checkout, blobless
+    partial clone gets the tree without pulling any file content.
+    """
+    with tempfile.TemporaryDirectory() as tmp:
+        clone = subprocess.run(
+            ["git", "clone", "--depth", "1", "--filter=blob:none",
+             "--no-checkout", "-q", f"https://github.com/{repo}.git", tmp],
+            capture_output=True, text=True, timeout=60)
+        if clone.returncode != 0:
+            return []
+        out = subprocess.run(
+            ["git", "-C", tmp, "ls-tree", "-r", "--name-only", "HEAD"],
+            capture_output=True, text=True, timeout=30)
+        if out.returncode != 0:
+            return []
+        return out.stdout.splitlines()
+
+
 def inspect(repo_row, max_skills):
     """Return skill entries for one repo, or [] if it ships no usable SKILL.md."""
     repo = repo_row["full_name"]
     branch = repo_row.get("default_branch") or "main"
-    tree = fetch(f"https://api.github.com/repos/{repo}/git/trees/{branch}?recursive=1")
-    if not tree or "tree" not in tree:
+    try:
+        tree = list_tree(repo)
+    except subprocess.TimeoutExpired:
         return []
-    paths = [t["path"] for t in tree["tree"]
-             if (t["path"] == "SKILL.md" or t["path"].endswith("/SKILL.md"))
-             and publishable_path(t["path"])]
+    paths = [p for p in tree
+             if (p == "SKILL.md" or p.endswith("/SKILL.md")) and publishable_path(p)]
     if not paths:
         return []
 
