@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
-import type { Skill } from "../lib/catalog";
+import type { RegistryRow } from "../lib/catalog";
 import { SCORE_EXPLAINER, formatCount, scoreBand, scoreBar, skillPath } from "../lib/catalog";
 
 const SORT_NAMES = {
@@ -19,20 +19,20 @@ const ZEROSHOT_URL = "https://buildbetter.sh?source=skillrank-web";
 type SortKey = keyof typeof SORT_NAMES;
 
 type RegistryClientProps = {
-  skills: Skill[];
+  skills: RegistryRow[];
 };
 
 type RepoGroup = {
   repo: string;
   stars: number | null;
   score: number;
-  tier: Skill["eval"]["tier"];
+  tier: RegistryRow["eval"]["tier"];
   sourceUrl: string;
-  skills: Skill[];
+  skills: RegistryRow[];
   categories: Set<string>;
 };
 
-function searchableText(skill: Skill) {
+function searchableText(skill: RegistryRow) {
   return [
     skill.slug,
     skill.display_name,
@@ -45,7 +45,7 @@ function searchableText(skill: Skill) {
     .toLowerCase();
 }
 
-function categoryCounts(skills: Skill[], query: string) {
+function categoryCounts(skills: RegistryRow[], query: string) {
   const words = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
   const matching = words.length
     ? skills.filter((skill) => words.every((word) => searchableText(skill).includes(word)))

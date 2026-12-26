@@ -30,6 +30,20 @@ export const SCORE_EXPLAINER =
 
 export const skills = catalogData as Skill[];
 
+// The registry sends every row for local search. Keep detail-only metadata
+// out of the serialized homepage, which has a 20 MB limit on Vercel.
+export function registryRow(skill: Skill) {
+  const { slug, display_name, category, tags, description, source_repo, source_url, score } = skill;
+  const { tier, token_delta_pct, success_delta_pct, n_trials } = skill.eval;
+  return {
+    slug, display_name, category, tags, description, source_repo, source_url, score,
+    signals: { stars: skill.signals.stars },
+    eval: { tier, token_delta_pct, success_delta_pct, n_trials }
+  };
+}
+
+export type RegistryRow = ReturnType<typeof registryRow>;
+
 export function getSkillBySlug(slug: string) {
   return skills.find((skill) => skill.slug === slug);
 }

@@ -1,6 +1,6 @@
 import { RegistryClient } from "../components/RegistryClient";
-import { skills } from "../lib/catalog";
+import { registryRow, skills } from "../lib/catalog";
 
 export default function Home() {
-  return <RegistryClient skills={skills} />;
+  return <RegistryClient skills={skills.map(registryRow)} />;
 }
