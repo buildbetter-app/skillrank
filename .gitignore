@@ -13,3 +13,8 @@
 .vercel/
 site/.vercel/
 logs/
+
+# Scratch output from scripts/discover-skills.py and Python caches
+/.context/
+__pycache__/
+*.pyc
