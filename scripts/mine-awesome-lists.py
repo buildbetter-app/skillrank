@@ -106,7 +106,9 @@ def main():
     new = sorted(l for l in all_links
                  if l.lower() not in known and l.lower() not in listed)
 
-    Path(args.out).write_text("\n".join(new) + "\n")
+    output = Path(args.out)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text("\n".join(new) + "\n")
     print(f"\n{len(all_links)} linked repos, {len(new)} not already in the catalog")
     print(f"wrote {args.out}")
 
