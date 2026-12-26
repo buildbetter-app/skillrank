@@ -605,10 +605,15 @@ mod tests {
             "signals"
         );
         assert_eq!(search["inputSchema"]["properties"]["limit"]["maximum"], 50);
-        assert!(search["inputSchema"]["properties"].get("scan_tier").is_some());
+        assert!(search["inputSchema"]["properties"]
+            .get("scan_tier")
+            .is_some());
 
         let recommend = find("skill_recommend");
-        assert_eq!(recommend["inputSchema"]["properties"]["limit"]["maximum"], 20);
+        assert_eq!(
+            recommend["inputSchema"]["properties"]["limit"]["maximum"],
+            20
+        );
 
         let show = find("skill_show");
         assert_eq!(
