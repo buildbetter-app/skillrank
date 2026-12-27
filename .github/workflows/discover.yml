@@ -1,0 +1,151 @@
+name: Discover
+
+# Weekly rolling discovery: searches GitHub for newly active agent-skill repos,
+# applies star/freshness/SKILL.md quality gates, dedupes against both
+# web/data/sources.seed.json and registry/data/*, emits a ranked eval queue for
+# clean candidates, and updates ONE rolling draft PR (`skills/rolling-discovery`)
+# instead of piling up weekly draft PRs.
+
+on:
+  schedule:
+    - cron: "30 6 * * 1" # Mondays 06:30 UTC (after refresh.yml)
+  workflow_dispatch:
+    inputs:
+      min_stars:
+        description: "Minimum GitHub stars for candidate repos"
+        required: false
+        default: "20"
+      since_days:
+        description: "Search freshness window in days (0 = disabled)"
+        required: false
+        default: "14"
+      max_age_days:
+        description: "Reject repos not pushed within N days (0 = disabled)"
+        required: false
+        default: "180"
+      min_quality_score:
+        description: "Minimum computed 0-100 discovery quality score"
+        required: false
+        default: "30"
+      min_desc_len:
+        description: "Minimum SKILL.md frontmatter description length"
+        required: false
+        default: "20"
+      min_body_len:
+        description: "Minimum SKILL.md instruction body length"
+        required: false
+        default: "80"
+      max_repos:
+        description: "Maximum candidate repos to inspect (0 = no cap)"
+        required: false
+        default: "250"
+      dry_run:
+        description: "Run discovery and upload artifacts without updating the rolling PR"
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: skill-discovery
+  cancel-in-progress: false
+
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    env:
+      ROLLING_BRANCH: skills/rolling-discovery
+      MIN_STARS: ${{ inputs.min_stars || '20' }}
+      SINCE_DAYS: ${{ inputs.since_days || '14' }}
+      MAX_AGE_DAYS: ${{ inputs.max_age_days || '180' }}
+      MIN_QUALITY_SCORE: ${{ inputs.min_quality_score || '30' }}
+      MIN_DESC_LEN: ${{ inputs.min_desc_len || '20' }}
+      MIN_BODY_LEN: ${{ inputs.min_body_len || '80' }}
+      MAX_REPOS: ${{ inputs.max_repos || '250' }}
+      DRY_RUN: ${{ inputs.dry_run || 'false' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run discovery script unit tests
+        run: python3 -m unittest discover -s scripts -p "test_*.py" -v
+
+      - name: Discover and quality-gate GitHub skills
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 scripts/discover-skills.py \
+            --min-stars "$MIN_STARS" \
+            --since-days "$SINCE_DAYS" \
+            --max-age-days "$MAX_AGE_DAYS" \
+            --min-quality-score "$MIN_QUALITY_SCORE" \
+            --min-desc-len "$MIN_DESC_LEN" \
+            --min-body-len "$MIN_BODY_LEN" \
+            --max-repos "$MAX_REPOS" \
+            --out .context/candidates.json \
+            --eval-queue-out .context/eval-queue.json \
+            --summary-out .context/discovery-summary.md
+
+      - name: Merge clean candidates into sources.seed.json
+        run: |
+          python3 scripts/add-discovered-skills.py \
+            --candidates .context/candidates.json \
+            --min-stars "$MIN_STARS" \
+            --min-quality-score "$MIN_QUALITY_SCORE"
+
+      - name: Rebuild web catalog
+        run: node web/data/build-catalog.mjs
+
+      - name: Upload discovery and eval-queue artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: skill-discovery-artifacts
+          retention-days: 30
+          path: |
+            .context/candidates.json
+            .context/eval-queue.json
+            .context/discovery-summary.md
+
+      - name: Create or update rolling draft PR
+        if: env.DRY_RUN != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- web/data/sources.seed.json web/data/catalog.json; then
+            echo "no new clean skills discovered"
+            exit 0
+          fi
+
+          git config user.name "skillrank-bot"
+          git config user.email "bot@users.noreply.github.com"
+
+          git checkout -B "$ROLLING_BRANCH"
+          git add web/data/sources.seed.json web/data/catalog.json
+          git commit -m "chore(catalog): rolling GitHub skill discovery"
+          git push --force-with-lease origin "$ROLLING_BRANCH"
+
+          EXISTING_PR="$(gh pr list --head "$ROLLING_BRANCH" --state open --json number --jq '.[0].number // empty')"
+          if [ -n "$EXISTING_PR" ]; then
+            gh pr edit "$EXISTING_PR" \
+              --title "Rolling skill discovery" \
+              --body-file .context/discovery-summary.md
+            echo "updated rolling draft PR #$EXISTING_PR"
+          else
+            gh pr create --draft \
+              --base main \
+              --head "$ROLLING_BRANCH" \
+              --title "Rolling skill discovery" \
+              --body-file .context/discovery-summary.md
+          fi

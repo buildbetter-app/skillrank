@@ -106,18 +106,14 @@ pub fn show(args: &[String]) -> i32 {
         println!("  stacks: {}", s.stacks.join(", "));
     }
     if detail.eval_cells.is_empty() {
-        println!("  evals:  none yet");
+        println!(
+            "  evals:  none yet (run `skillrank eval {} --suite debug-basics --trials 3`)",
+            s.slug
+        );
     } else {
         println!("  evals:");
         for cell in &detail.eval_cells {
-            let lift = cell
-                .success_lift_pct
-                .map(|v| format!("{v:+.1}%"))
-                .unwrap_or_else(|| "—".into());
-            println!(
-                "    [{:?}] {}/{} on {}: lift {} (n={} accts, {} trials)",
-                cell.tier, cell.agent, cell.model, cell.suite, lift, cell.n_accounts, cell.n_trials
-            );
+            println!("    {}", format_eval_cell_line(cell));
         }
     }
     0
@@ -442,6 +438,11 @@ pub fn recommend(args: &[String]) -> i32 {
         detected: detected.clone(),
         skills: Vec::new(),
     };
+    let limit = f
+        .value("limit")
+        .parse::<u32>()
+        .map(|v| v.clamp(1, 20))
+        .unwrap_or(4);
     let mut seen = std::collections::HashSet::new();
     for stack in &detected.stacks {
         // Keyword search on the stack name — the registry's `stack` tag filter is
@@ -449,7 +450,7 @@ pub fn recommend(args: &[String]) -> i32 {
         if let Ok(resp) = client.search(&core::SearchOptions {
             query: stack.clone(),
             sort: "signals".into(),
-            limit: 4,
+            limit,
             ..Default::default()
         }) {
             for item in resp.items {
@@ -501,4 +502,19 @@ fn truncate(s: &str, n: usize) -> String {
     }
     let truncated: String = s.chars().take(n.saturating_sub(1)).collect();
     format!("{truncated}…")
+}
+
+fn format_eval_cell_line(cell: &core::EvalSummaryCell) -> String {
+    let lift = cell
+        .success_lift_pct
+        .map(|v| format!("{v:+.1}%"))
+        .unwrap_or_else(|| "—".into());
+    let tokens = cell
+        .net_token_delta_pct
+        .map(|v| format!(", tokens {v:+.1}%"))
+        .unwrap_or_default();
+    format!(
+        "[{:?}] {}/{} on {}: lift {lift}{tokens} (n={} accts, {} trials)",
+        cell.tier, cell.agent, cell.model, cell.suite, cell.n_accounts, cell.n_trials
+    )
 }

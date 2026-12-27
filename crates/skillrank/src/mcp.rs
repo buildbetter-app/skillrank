@@ -158,34 +158,21 @@ impl McpServer {
 
     fn tool_search(&self, args: &Value) -> Value {
         let query = str_arg(args, "query");
-        let limit = args.get("limit").and_then(|v| v.as_u64()).unwrap_or(15) as u32;
+        let limit = clamp_limit(args.get("limit").and_then(|v| v.as_u64()), 15, 50);
         let resp = match self.client.search(&core::SearchOptions {
             query: query.clone(),
             stack: str_arg(args, "stack"),
             agent: str_arg(args, "agent"),
             category: str_arg(args, "category"),
+            scan_tier: str_arg(args, "scan_tier"),
+            sort: str_arg(args, "sort"),
             limit,
             ..Default::default()
         }) {
             Ok(r) => r,
             Err(e) => return tool_text(&format!("search failed: {e}"), true),
         };
-        if resp.items.is_empty() {
-            return tool_text(&format!("No skills matched \"{query}\"."), false);
-        }
-        let mut b = format!("{} skill(s) for \"{query}\":\n", resp.items.len());
-        for item in &resp.items {
-            b.push_str(&format!("- {} (scan: {})", item.slug, item.scan_tier));
-            if !item.stacks.is_empty() {
-                b.push_str(&format!(" [{}]", item.stacks.join(",")));
-            }
-            if !item.summary.is_empty() {
-                b.push_str(&format!(" — {}", item.summary));
-            }
-            b.push('\n');
-        }
-        b.push_str("\nInstall one with the skill_install tool (ref = the slug).");
-        tool_text(&b, false)
+        tool_text(&format_search_results(&query, &resp.items), false)
     }
 
     fn tool_show(&self, args: &Value) -> Value {
@@ -193,7 +180,11 @@ impl McpServer {
         if slug.trim().is_empty() {
             return tool_text("slug is required", true);
         }
+        let format = str_arg(args, "format");
         match self.client.show(&slug) {
+            Ok(detail) if format.eq_ignore_ascii_case("summary") => {
+                tool_text(&format_skill_summary(&detail), false)
+            }
             Ok(detail) => tool_text(
                 &serde_json::to_string_pretty(&detail).unwrap_or_default(),
                 false,
@@ -211,31 +202,26 @@ impl McpServer {
                 false,
             );
         }
-        let mut b = format!("Detected stack: {}\n", detected.stacks.join(", "));
+        let limit = clamp_limit(args.get("limit").and_then(|v| v.as_u64()), 5, 20);
+        let mut items = Vec::new();
         let mut seen = std::collections::HashSet::new();
-        let mut found = 0;
         for stack in &detected.stacks {
+            // Keyword search matches skill names, descriptions, and tags; the
+            // registry's `stack` tag filter alone is sparse.
             if let Ok(resp) = self.client.search(&core::SearchOptions {
-                stack: stack.clone(),
+                query: stack.clone(),
                 sort: "signals".into(),
-                limit: 5,
+                limit,
                 ..Default::default()
             }) {
                 for item in resp.items {
                     if seen.insert(item.slug.clone()) {
-                        found += 1;
-                        b.push_str(&format!(
-                            "- {} (scan: {}) — {}\n",
-                            item.slug, item.scan_tier, item.summary
-                        ));
+                        items.push(item);
                     }
                 }
             }
         }
-        if found == 0 {
-            b.push_str("No matching skills in the registry yet.\n");
-        }
-        tool_text(&b, false)
+        tool_text(&format_recommend_results(&detected.stacks, &items), false)
     }
 
     fn tool_install(&self, args: &Value) -> Value {
@@ -289,13 +275,7 @@ impl McpServer {
             Ok(rows) if rows.is_empty() => {
                 tool_text("No registry-installed skills in this repo.", false)
             }
-            Ok(rows) => {
-                let mut b = String::new();
-                for r in rows {
-                    b.push_str(&format!("- {} [{}] {}\n", r.slug, r.state, r.skill_path));
-                }
-                tool_text(&b, false)
-            }
+            Ok(rows) => tool_text(&format_installed_list(&rows), false),
             Err(e) => tool_text(&format!("list failed: {e}"), true),
         }
     }
@@ -306,6 +286,117 @@ fn str_arg(args: &Value, key: &str) -> String {
         .and_then(|v| v.as_str())
         .unwrap_or("")
         .to_string()
+}
+
+fn clamp_limit(raw: Option<u64>, default: u32, max: u32) -> u32 {
+    raw.map(|v| (v as u32).clamp(1, max)).unwrap_or(default)
+}
+
+fn format_skill_line(item: &core::SkillSummary) -> String {
+    let mut line = format!("- {} (scan: {}", item.slug, item.scan_tier);
+    if let Some(avg) = item.rating_average {
+        line.push_str(&format!(", {avg:.1}★/{}", item.rating_count));
+    }
+    if !item.license_spdx.is_empty() {
+        line.push_str(&format!(", {}", item.license_spdx));
+    }
+    line.push(')');
+    if !item.stacks.is_empty() {
+        line.push_str(&format!(" [{}]", item.stacks.join(",")));
+    }
+    if !item.summary.is_empty() {
+        line.push_str(&format!(" — {}", item.summary));
+    }
+    line
+}
+
+fn format_search_results(query: &str, items: &[core::SkillSummary]) -> String {
+    if items.is_empty() {
+        return format!("No skills matched \"{query}\".");
+    }
+    let mut b = format!("{} skill(s) for \"{query}\":\n", items.len());
+    for item in items {
+        b.push_str(&format_skill_line(item));
+        b.push('\n');
+    }
+    b.push_str(
+        "\nInspect evals with skill_show (slug, format=\"summary\") or install with skill_install (ref = the slug).",
+    );
+    b
+}
+
+fn format_recommend_results(stacks: &[String], items: &[core::SkillSummary]) -> String {
+    let mut b = format!("Detected stack: {}\n", stacks.join(", "));
+    if items.is_empty() {
+        b.push_str("No matching skills in the registry yet.\n");
+        return b;
+    }
+    for item in items {
+        b.push_str(&format_skill_line(item));
+        b.push('\n');
+    }
+    b.push_str(
+        "\nInspect evals with skill_show (slug, format=\"summary\") or install with skill_install (ref = the slug).",
+    );
+    b
+}
+
+fn format_skill_summary(detail: &core::SkillDetail) -> String {
+    let s = &detail.summary;
+    let mut b = format!("{}\n", s.slug);
+    if !s.summary.is_empty() {
+        b.push_str(&format!("  {}\n", s.summary));
+    }
+    b.push_str(&format!("  scan: {}\n", s.scan_tier));
+    if !s.license_spdx.is_empty() {
+        b.push_str(&format!("  license: {}\n", s.license_spdx));
+    }
+    if !s.stacks.is_empty() {
+        b.push_str(&format!("  stacks: {}\n", s.stacks.join(", ")));
+    }
+    if !s.source_url.is_empty() {
+        b.push_str(&format!("  source: {}\n", s.source_url));
+    }
+    if detail.eval_cells.is_empty() {
+        b.push_str(&format!(
+            "  evals: none yet — run `skillrank eval {} --suite debug-basics --trials 3` to measure before/after impact.\n",
+            s.slug
+        ));
+    } else {
+        b.push_str("  evals (before/after deltas):\n");
+        for cell in &detail.eval_cells {
+            let lift = cell
+                .success_lift_pct
+                .map(|v| format!("{v:+.1}%"))
+                .unwrap_or_else(|| "—".into());
+            let tokens = cell
+                .net_token_delta_pct
+                .map(|v| format!("{v:+.1}%"))
+                .unwrap_or_else(|| "—".into());
+            b.push_str(&format!(
+                "    - [{:?}] {}/{} on {}: lift {lift}, tokens {tokens} (n={} accts, {} trials)\n",
+                cell.tier, cell.agent, cell.model, cell.suite, cell.n_accounts, cell.n_trials
+            ));
+        }
+    }
+    b
+}
+
+fn format_installed_list(rows: &[core::InstalledSkill]) -> String {
+    let mut b = String::new();
+    let mut drifted = 0usize;
+    for r in rows {
+        if r.state != "ok" {
+            drifted += 1;
+        }
+        b.push_str(&format!("- {} [{}] {}\n", r.slug, r.state, r.skill_path));
+    }
+    if drifted > 0 {
+        b.push_str(&format!(
+            "\n{drifted} skill(s) show drift; run `skillrank outdated` or `skillrank upgrade` to inspect or update."
+        ));
+    }
+    b
 }
 
 fn tool_text(text: &str, is_error: bool) -> Value {
@@ -329,7 +420,9 @@ pub fn tool_definitions() -> Value {
                     "stack": { "type": "string", "description": "Optional stack filter, e.g. nextjs, fastapi, go, playwright." },
                     "agent": { "type": "string", "description": "Optional agent filter, e.g. claude, codex." },
                     "category": { "type": "string", "description": "Optional category filter." },
-                    "limit": { "type": "integer", "description": "Max results (default 15)." }
+                    "scan_tier": { "type": "string", "description": "Optional security scan tier filter, e.g. safe." },
+                    "sort": { "type": "string", "enum": ["relevance", "signals", "name"], "description": "Sort order (default: relevance)." },
+                    "limit": { "type": "integer", "minimum": 1, "maximum": 50, "description": "Max results (default 15, max 50)." }
                 }
             }
         },
@@ -338,16 +431,22 @@ pub fn tool_definitions() -> Value {
             "description": "Recommend skills for the current repository by detecting its stack. Use before starting work in a repo whose stack you have no established approach for, to check whether an existing skill already encodes it. Also use when the user asks 'what skills should I use here'. It runs one registry query per detected stack, so when you already know the specific problem, prefer skill_search with that problem as the query. Do NOT use more than once per session.",
             "inputSchema": {
                 "type": "object",
-                "properties": { "cwd": { "type": "string", "description": "Repo directory to inspect (default: current working directory)." } }
+                "properties": {
+                    "cwd": { "type": "string", "description": "Repo directory to inspect (default: current working directory)." },
+                    "limit": { "type": "integer", "minimum": 1, "maximum": 20, "description": "Max skills to fetch per detected stack (default 5, max 20)." }
+                }
             }
         },
         {
             "name": "skill_show",
-            "description": "Show a skill's details, security scan tier, and eval results by trust tier. Use to evaluate whether a skill is worth installing.",
+            "description": "Show a skill's details, security scan tier, and before/after eval results by trust tier. Use to evaluate whether a skill is worth installing or to get a ready-to-run eval command when unmeasured.",
             "inputSchema": {
                 "type": "object",
                 "required": ["slug"],
-                "properties": { "slug": { "type": "string", "description": "The skill slug, e.g. owner/skill." } }
+                "properties": {
+                    "slug": { "type": "string", "description": "The skill slug, e.g. owner/skill." },
+                    "format": { "type": "string", "enum": ["json", "summary"], "description": "Output format: 'json' (default, full payload) or 'summary' (compact card with eval deltas and eval command hint)." }
+                }
             }
         },
         {
@@ -487,5 +586,98 @@ mod tests {
             &mut out,
         );
         assert!(out.is_empty(), "notification must not reply");
+    }
+
+    #[test]
+    fn tool_schemas_expose_ergonomic_search_recommend_and_show_options() {
+        let defs = tool_definitions();
+        let find = |name: &str| {
+            defs.as_array()
+                .unwrap()
+                .iter()
+                .find(|t| t["name"] == name)
+                .unwrap()
+                .clone()
+        };
+        let search = find("skill_search");
+        assert_eq!(
+            search["inputSchema"]["properties"]["sort"]["enum"][1],
+            "signals"
+        );
+        assert_eq!(search["inputSchema"]["properties"]["limit"]["maximum"], 50);
+        assert!(search["inputSchema"]["properties"]
+            .get("scan_tier")
+            .is_some());
+
+        let recommend = find("skill_recommend");
+        assert_eq!(
+            recommend["inputSchema"]["properties"]["limit"]["maximum"],
+            20
+        );
+
+        let show = find("skill_show");
+        assert_eq!(
+            show["inputSchema"]["properties"]["format"]["enum"][1],
+            "summary"
+        );
+    }
+
+    #[test]
+    fn formatters_surface_eval_deltas_hints_and_drift() {
+        let item = core::SkillSummary {
+            slug: "acme/playwright".into(),
+            scan_tier: core::ScanTier::Safe,
+            stacks: vec!["playwright".into()],
+            rating_average: Some(4.8),
+            rating_count: 12,
+            license_spdx: "MIT".into(),
+            summary: "E2E testing helpers".into(),
+            ..Default::default()
+        };
+        let search_out = format_search_results("playwright", std::slice::from_ref(&item));
+        assert!(search_out.contains("4.8★/12"));
+        assert!(search_out.contains("MIT"));
+        assert!(search_out.contains("skill_show"));
+
+        let rec_out = format_recommend_results(&["playwright".into()], std::slice::from_ref(&item));
+        assert!(rec_out.contains("Detected stack: playwright"));
+        assert!(rec_out.contains("acme/playwright"));
+
+        let unevaluated = core::SkillDetail {
+            summary: item.clone(),
+            eval_cells: vec![],
+            ..Default::default()
+        };
+        let uneval_out = format_skill_summary(&unevaluated);
+        assert!(uneval_out.contains("skillrank eval acme/playwright --suite debug-basics"));
+
+        let evaluated = core::SkillDetail {
+            summary: item,
+            eval_cells: vec![core::EvalSummaryCell {
+                tier: core::TrustTier::SelfReported,
+                agent: "claude".into(),
+                agent_version_band: String::new(),
+                model: "claude-sonnet-5".into(),
+                suite: "debug-basics".into(),
+                suite_version: "1".into(),
+                n_accounts: 2,
+                n_trials: 10,
+                success_lift_pct: Some(15.0),
+                net_token_delta_pct: Some(-12.5),
+                gated: false,
+            }],
+            ..Default::default()
+        };
+        let eval_out = format_skill_summary(&evaluated);
+        assert!(eval_out.contains("lift +15.0%, tokens -12.5%"));
+
+        let drifted = format_installed_list(&[core::InstalledSkill {
+            slug: "acme/playwright".into(),
+            skill_path: ".claude/skills/acme__playwright/SKILL.md".into(),
+            version: "main".into(),
+            state: "modified".into(),
+            surface: ".claude/skills".into(),
+        }]);
+        assert!(drifted.contains("1 skill(s) show drift"));
     }
 }
