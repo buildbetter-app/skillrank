@@ -5,8 +5,9 @@
  * pointer to it. Two rules keep it honest:
  *
  * 1. Link only to the stable distribution. tryzeroshot.com serves the
- *    production channel: on 2026-11-23 its /download/mac and /install.sh both
- *    resolved to the v0.13.0 production assets in
+ *    production channel: on 2026-12-27 its /install.sh redirected to
+ *    releases/latest/download/install-zs.sh (serving v0.15.1) and
+ *    /download/mac redirected to the v0.15.1 production asset in
  *    buildbetter-app/zeroshot-releases, never a testing or staging RC. The old
  *    buildbetter.sh domain 308s here, so link it directly and skip the hop.
  * 2. Only claim what the stable landing page claims: session monitoring that
