@@ -832221,6 +832221,51 @@
     "installable": true
   },
   {
+    "slug": "open-legal-products/ai-rule-catcher",
+    "display_name": "AI Rule Catcher",
+    "category": "research",
+    "tags": [
+      "legal-research",
+      "court-rules",
+      "compliance"
+    ],
+    "source_type": "github",
+    "source_url": "https://github.com/open-legal-products/mike-skills/tree/main/assistant-workflows/ai-rule-catcher",
+    "source_repo": "open-legal-products/mike-skills",
+    "source_subpath": "assistant-workflows/ai-rule-catcher",
+    "description": "Build a dated, court-sourced table of generative-AI rules that apply to a court filing, distinguishing national or statutory, court-wide, judge, and clerk or bar requirements.",
+    "tier": "community",
+    "agents": [],
+    "license_spdx": "MIT",
+    "license_url": "https://github.com/open-legal-products/mike-skills/blob/34d46b2a1b97d605231987e0b9d4d2696a646121/LICENSE",
+    "pinned_commit": "34d46b2a1b97d605231987e0b9d4d2696a646121",
+    "skill_path": "assistant-workflows/ai-rule-catcher/SKILL.md",
+    "content_hash": "sha256:375d77fdc17e5f5c5d82ee8a6e837bbea845f274ec0c8ae131e3251916881c39",
+    "raw_content_url": "https://raw.githubusercontent.com/open-legal-products/mike-skills/34d46b2a1b97d605231987e0b9d4d2696a646121/assistant-workflows/ai-rule-catcher/SKILL.md",
+    "scan_tier": "safe",
+    "scan": {
+      "tier": "safe",
+      "score": 0,
+      "scanner_version": "1.1.1",
+      "content_hash": "sha256:375d77fdc17e5f5c5d82ee8a6e837bbea845f274ec0c8ae131e3251916881c39",
+      "findings": []
+    },
+    "package": {
+      "kind": "self_contained",
+      "manifest_version": 1,
+      "assets": []
+    },
+    "signals": {
+      "stars": 112,
+      "forks": 47,
+      "installs": null,
+      "pushed_at": "2026-12-13T03:26:13Z"
+    },
+    "score": 27,
+    "provisional": true,
+    "installable": true
+  },
+  {
     "slug": "ameyalambat128/swiftui-skills",
     "display_name": "Swiftui Skills",
     "category": "document",
