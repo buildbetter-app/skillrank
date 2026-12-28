@@ -469311,6 +469311,37 @@
     "added_at": "2026-07-07"
   },
   {
+    "slug": "open-legal-products/compare-documents",
+    "display_name": "Compare Documents",
+    "category": "document",
+    "tags": [
+      "document-comparison",
+      "contracts",
+      "legal-operations"
+    ],
+    "source_type": "github",
+    "source_url": "https://github.com/open-legal-products/mike-skills/tree/main/assistant-workflows/compare-documents",
+    "source_repo": "open-legal-products/mike-skills",
+    "source_subpath": "assistant-workflows/compare-documents",
+    "description": "Compare multiple uploaded business or legal documents in a cited table of terms and differences, with concise takeaways and no invented facts.",
+    "signals": {
+      "stars": 112,
+      "installs": null
+    },
+    "eval": {
+      "success_delta_pct": null,
+      "token_delta_pct": null,
+      "n_trials": null,
+      "suite": "",
+      "model": "",
+      "eval_tier": "",
+      "tier": "community"
+    },
+    "score": 27,
+    "provisional": true,
+    "added_at": "2026-07-07"
+  },
+  {
     "slug": "ameyalambat128/swiftui-skills",
     "display_name": "Swiftui Skills",
     "category": "document",

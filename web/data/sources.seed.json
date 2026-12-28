@@ -338284,5 +338284,21 @@
     "description": "Reference library of 74 real-world brand design systems (Claude, Linear, Stripe, Vercel, Figma, Apple, Tesla, Spotify, Notion, Supabase, and more) captured as DESIGN.md files — colors, typography, components, layout, elevation. Use when the user wants UI, a landing page, or a component that matches a specific brand's look.",
     "stars": 71,
     "tier": "community"
+  },
+  {
+    "slug": "open-legal-products/compare-documents",
+    "name": "Compare Documents",
+    "source_repo": "open-legal-products/mike-skills",
+    "source_url": "https://github.com/open-legal-products/mike-skills/tree/main/assistant-workflows/compare-documents",
+    "subpath": "assistant-workflows/compare-documents",
+    "category": "document",
+    "tags": [
+      "document-comparison",
+      "contracts",
+      "legal-operations"
+    ],
+    "description": "Compare multiple uploaded business or legal documents in a cited table of terms and differences, with concise takeaways and no invented facts.",
+    "stars": 112,
+    "tier": "community"
   }
 ]
