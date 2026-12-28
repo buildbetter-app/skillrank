@@ -933059,52 +933059,6 @@
     "status": "installable"
   },
   {
-    "slug": "open-legal-products/compare-documents",
-    "display_name": "Compare Documents",
-    "category": "document",
-    "tags": [
-      "document-comparison",
-      "contracts",
-      "legal-operations"
-    ],
-    "source_type": "github",
-    "source_url": "https://github.com/open-legal-products/mike-skills/tree/main/assistant-workflows/compare-documents",
-    "source_repo": "open-legal-products/mike-skills",
-    "source_subpath": "assistant-workflows/compare-documents",
-    "description": "Compare multiple uploaded business or legal documents in a cited table of terms and differences, with concise takeaways and no invented facts.",
-    "tier": "community",
-    "agents": [],
-    "license_spdx": "MIT",
-    "license_url": "https://github.com/open-legal-products/mike-skills/blob/34d46b2a1b97d605231987e0b9d4d2696a646121/LICENSE",
-    "pinned_commit": "34d46b2a1b97d605231987e0b9d4d2696a646121",
-    "skill_path": "assistant-workflows/compare-documents/SKILL.md",
-    "content_hash": "sha256:9ad15f2022daafdce07774b2517cd8c495a0ac97f2bb51aee14299848c69375a",
-    "raw_content_url": "https://raw.githubusercontent.com/open-legal-products/mike-skills/34d46b2a1b97d605231987e0b9d4d2696a646121/assistant-workflows/compare-documents/SKILL.md",
-    "scan_tier": "safe",
-    "scan": {
-      "tier": "safe",
-      "score": 0,
-      "scanner_version": "1.1.1",
-      "content_hash": "sha256:9ad15f2022daafdce07774b2517cd8c495a0ac97f2bb51aee14299848c69375a",
-      "findings": []
-    },
-    "package": {
-      "kind": "self_contained",
-      "manifest_version": 1,
-      "assets": []
-    },
-    "signals": {
-      "stars": 112,
-      "forks": 47,
-      "installs": null,
-      "pushed_at": "2026-12-13T03:26:13Z"
-    },
-    "score": 27,
-    "provisional": true,
-    "installable": true,
-    "status": "installable"
-  },
-  {
     "slug": "ameyalambat128/swiftui-skills",
     "display_name": "Swiftui Skills",
     "category": "document",
