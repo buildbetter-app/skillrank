@@ -338284,5 +338284,21 @@
     "description": "Reference library of 74 real-world brand design systems (Claude, Linear, Stripe, Vercel, Figma, Apple, Tesla, Spotify, Notion, Supabase, and more) captured as DESIGN.md files — colors, typography, components, layout, elevation. Use when the user wants UI, a landing page, or a component that matches a specific brand's look.",
     "stars": 71,
     "tier": "community"
+  },
+  {
+    "slug": "open-legal-products/ai-rule-catcher",
+    "name": "AI Rule Catcher",
+    "source_repo": "open-legal-products/mike-skills",
+    "source_url": "https://github.com/open-legal-products/mike-skills/tree/main/assistant-workflows/ai-rule-catcher",
+    "subpath": "assistant-workflows/ai-rule-catcher",
+    "category": "research",
+    "tags": [
+      "legal-research",
+      "court-rules",
+      "compliance"
+    ],
+    "description": "Build a dated, court-sourced table of generative-AI rules that apply to a court filing, distinguishing national or statutory, court-wide, judge, and clerk or bar requirements.",
+    "stars": 112,
+    "tier": "community"
   }
 ]
